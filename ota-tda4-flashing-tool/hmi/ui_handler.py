@@ -11,6 +11,8 @@ from .data_handler import DataHandler
 from com.com_lib import update_time_config
 from config.conf import timezones
 import logging
+from .data_handler import DataHandler
+from .manufacturing_frame import ManufacturingFrame
 logger = logging.getLogger(__name__)
 
 class UIHandler:
@@ -149,13 +151,60 @@ class UIHandler:
         app.nav_menu = tk.Menu(app.menubar, tearoff=0)
         app.nav_menu.add_command(label="1. Flash Mode", command=lambda: self.show_frame(app, "mode"))
         app.nav_menu.add_command(label="2. Project Config", command=lambda: self.show_frame(app, "info"), state="disabled")
-        #JAN 27
         app.nav_menu.add_command(label="3. ECU Status", command=lambda: self.show_frame(app, "status"), state="disabled")
         app.nav_menu.add_command(label="4. Flashing", command=lambda: self.show_frame(app, "flash"), state="disabled")
         app.nav_menu.add_command(label="5. Logs", command=lambda: self.show_frame(app, "logs"), state="disabled")
         app.menubar.add_cascade(label="Screens", menu=app.nav_menu)
 
+        more_menu = tk.Menu(app.menubar, tearoff=0)
+        more_menu.add_command(label="Manufacturing", command=lambda: self.show_manufacturing(app))
+        app.menubar.add_cascade(label="More", menu=more_menu)
+
         app.config(menu=app.menubar)
+
+
+    def show_manufacturing(self, app):
+        """Show Manufacturing as a full-page screen."""
+
+        app.last_flash_view = getattr(app, "last_flash_view", "mode")
+
+        # Hide the normal flash-tool layout completely.
+        if hasattr(app, "sidebar"):
+            app.sidebar.grid_remove()
+
+        if hasattr(app, "right_panel"):
+            app.right_panel.grid_remove()
+
+        # manufacturing_frame is initialized as None in FlashToolApp,
+        # so getattr(..., None) is required instead of hasattr(...).
+        if getattr(app, "manufacturing_frame", None) is None:
+            app.manufacturing_frame = ManufacturingFrame(app, app)
+
+        app.manufacturing_frame.grid(
+            row=0,
+            column=0,
+            columnspan=2,
+            sticky="nsew"
+        )
+
+        app.manufacturing_frame.show_view("new_project")
+        app.manufacturing_visible = True
+
+    def close_manufacturing(self, app):
+        """Close Manufacturing and restore the normal Flash Mode UI."""
+
+        if getattr(app, "manufacturing_frame", None) is not None:
+            app.manufacturing_frame.grid_remove()
+
+        if hasattr(app, "sidebar"):
+            app.sidebar.grid(row=0, column=0, sticky="nsew")
+
+        if hasattr(app, "right_panel"):
+            app.right_panel.grid(row=0, column=1, sticky="nsew")
+
+        app.manufacturing_visible = False
+        self.show_frame(app, getattr(app, "last_flash_view", "mode"))
+
 
     def create_frames(self, app):
         # 1. Mode Frame
@@ -353,6 +402,11 @@ class UIHandler:
             lbl.pack(side="top")
             app.step_indicators[key] = (canvas, oval)
 
+        # 4. Manufacturing Frame  
+        app.f_manufacturing = ctk.CTkFrame(app.content_area, fg_color="transparent")
+        app.f_manufacturing.grid_columnconfigure(0, weight=1)
+
+        ctk.CTkLabel(app.f_manufacturing,text="Manufacturing Mode",font=("Arial", 22, "bold")).pack(pady=10)
         # Logs Frame (Item Common 1)
         app.f_logs = ctk.CTkFrame(app.content_area, fg_color="transparent")
         ctk.CTkLabel(app.f_logs, text="Logs & Reports", font=("Arial", 20, "bold")).pack(pady=(5, 15))
@@ -439,48 +493,71 @@ class UIHandler:
     def rebuild_info_inputs(self, app, mode):
         for widget in app.f_info.winfo_children():
             widget.destroy()
-        app.dynamic_inputs = {}
+
+        if not hasattr(app, "dynamic_inputs") or not isinstance(getattr(app, "dynamic_inputs"), dict):
+            app.dynamic_inputs = {}
+        else:
+            app.dynamic_inputs.clear()
+
         app.f_info.grid_columnconfigure(1, weight=1)
         app.f_info.grid_rowconfigure(0, weight=0)
         app.f_info.grid_rowconfigure(5, weight=1, minsize=40)
+
         ctk.CTkLabel(app.f_info, text=app.ui["info_frame"]["title"], font=("Arial", 20, "bold")).grid(
-            row=0, column=0, columnspan=3, pady=(0, 20), sticky="n")
+            row=0, column=0, columnspan=3, pady=(0, 20), sticky="n"
+        )
         ctk.CTkLabel(app.f_info, text="", height=10).grid(row=1, column=0, columnspan=3)
+
         if mode == app.vflash_mode:
             app.btn_next_mode.configure(state="normal")
-            # app.dynamic_inputs['dll_path'] = self.add_row(
-            #     app, app.f_info, app.ui["input_labels"]["load_dll"], 1, lambda e: self.browse_dll(e))
-            app.dynamic_inputs['config_path'] = self.add_row(
-                app, app.f_info, app.ui["input_labels"]["load_vflash"], 1, lambda e: self.browse_vflash(e))
-            #  AUTO LOAD DEFAULT PATHS
+            app.dynamic_inputs["config_path"] = self.add_row(
+                app, app.f_info, app.ui["input_labels"]["load_vflash"], 1, lambda e: self.browse_vflash(e)
+            )
             app.dh.load_default_vflash_config(app)
+
         elif mode == app.tda4_mode:
             app.btn_next_mode.configure(state="normal")
-            app.dynamic_inputs['config_path'] = self.add_row(app, app.f_info, "Binary File:", 1, lambda e: self.browse_generic(e))
+            app.dynamic_inputs["config_path"] = self.add_row(
+                app, app.f_info, "Binary File:", 1, lambda e: self.browse_generic(e)
+            )
             app.dh.load_default_config(app)
 
-        # ── BOTTOM BUTTON BAR ───────────────────────────────────────
         button_frame = ctk.CTkFrame(app.f_info, fg_color="transparent", height=150)
         button_frame.grid(row=5, column=0, columnspan=3, pady=(5, 40), sticky="ew")
-        # button_frame.grid_columnconfigure((0,1,2), weight=1)   # ← makes equal spacing
         button_frame.grid_columnconfigure(0, weight=0)
         button_frame.grid_columnconfigure(1, weight=0)
         button_frame.grid_columnconfigure(2, weight=0)
         button_frame.grid_anchor("center")
 
-        # Back
-        app.btn_back = ctk.CTkButton(button_frame, text="Back", width=100, height=30,
-                                      command=lambda: self.show_frame(app, "mode"), **app.BUTTON_STYLE)
+        app.btn_back = ctk.CTkButton(
+            button_frame,
+            text="Back",
+            width=100,
+            height=30,
+            command=lambda: self.show_frame(app, "mode"),
+            **app.BUTTON_STYLE
+        )
         app.btn_back.grid(row=0, column=0, padx=(20, 10), sticky="e")
 
-        # Apply Settings – center
-        app.btn_apply = ctk.CTkButton(button_frame, text="Apply Settings", width=120, height=30,
-                                      command=app.handle_apply, **app.BUTTON_STYLE)
+        app.btn_apply = ctk.CTkButton(
+            button_frame,
+            text="Apply Settings",
+            width=120,
+            height=30,
+            command=app.handle_apply,
+            **app.BUTTON_STYLE
+        )
         app.btn_apply.grid(row=0, column=1, padx=10)
 
-        # Next
-        app.btn_next_i = ctk.CTkButton(button_frame, text=app.ui["info_frame"]["next_button"], width=100, height=30,
-                                       state="disabled", command=lambda: self.show_frame(app, "status"), **app.BUTTON_STYLE)
+        app.btn_next_i = ctk.CTkButton(
+            button_frame,
+            text=app.ui["info_frame"]["next_button"],
+            width=100,
+            height=30,
+            state="disabled",
+            command=lambda: self.show_frame(app, "status"),
+            **app.BUTTON_STYLE
+        )
         app.btn_next_i.grid(row=0, column=2, padx=(10, 20), sticky="w")
 
     def browse_dll(self, e):
@@ -649,62 +726,61 @@ class UIHandler:
         app.table.edit_row(0, font=("Arial", 12, "bold"))
 
     def show_frame(self, app, name):
-        #  Absolute block for Others mode
+        """Show the selected normal flash-tool frame."""
+
+        if getattr(app, "manufacturing_visible", False):
+            if getattr(app, "manufacturing_frame", None) is not None:
+                app.manufacturing_frame.grid_remove()
+
+            if hasattr(app, "sidebar"):
+                app.sidebar.grid(row=0, column=0, sticky="nsew")
+
+            if hasattr(app, "right_panel"):
+                app.right_panel.grid(row=0, column=1, sticky="nsew")
+
+            app.manufacturing_visible = False
+
         if app.mode_var.get() not in [app.vflash_mode, app.tda4_mode] and name != "mode":
             return
-        if hasattr(app, 'engine') and app.engine and getattr(app.engine, "is_flashing", False):
+
+        if hasattr(app, "engine") and app.engine and getattr(app.engine, "is_flashing", False):
             return
-        # for f in [app.f_mode, app.f_info, app.f_status, app.f_flash, app.f_logs]:
-        #     f.grid_forget()
+
         for attr in ["f_mode", "f_info", "f_status", "f_flash", "f_logs"]:
             frame = getattr(app, attr, None)
             if frame:
                 frame.grid_forget()
 
         if name == "logs":
-            app.right_panel.grid_rowconfigure(1, weight=0)  # Allow trace to grow
+            app.right_panel.grid_rowconfigure(1, weight=0)
             app.right_panel.grid_rowconfigure(2, weight=1)
-            app.trace_container.grid_configure(pady=(0, 20), sticky="nsew")  # Fill more space
+            app.trace_container.grid_configure(pady=(0, 20), sticky="nsew")
         else:
-            app.right_panel.grid_rowconfigure(1, weight=1)  # Content can take space
-            app.right_panel.grid_rowconfigure(2, weight=0)  # Keep trace at fixed height
-            app.trace_container.grid_configure(pady=(10, 20), sticky="nsew")  # Fixed position
+            app.right_panel.grid_rowconfigure(1, weight=1)
+            app.right_panel.grid_rowconfigure(2, weight=0)
+            app.trace_container.grid_configure(pady=(10, 20), sticky="nsew")
 
         for k, b in app.nav_btns.items():
-            b.configure(fg_color="#BFBFBF" if k == name else "transparent",
-                        font=("Arial", 12, "bold" if k == name else "normal"))
+            b.configure(
+                fg_color="#BFBFBF" if k == name else "transparent",
+                font=("Arial", 12, "bold" if k == name else "normal")
+            )
+
         if name == "status":
-            # MODIFIED: Fix stale connection (especially for vFlash)
             if not app.app_state.get("ecu_id"):
                 app.app_state["hardware_connected"] = False
 
-            # MODIFIED: Handle vFlash mode (no disconnect event comes)
-            # if app.mode_var.get() == app.vflash_mode:
-            #     if not app.app_state.get("connecting_id"):
-            #
-            #         app.app_state["hardware_connected"] = False
-            #         app.app_state["ecu_id"] = None
-            #
-            #         # Clear packages
-            #         app.app_state["packages_loaded"] = False
-            #         app.app_state["current_packages"] = {}
-            #         app.app_state["latest_package"] = {}
-            #         app.app_state["last_flash_before"] = None
-            #         app.app_state["last_flash_after"] = None
-            #
-            #         # Clear table
-            #         if hasattr(app, "status_table_container"):
-            #             for child in app.status_table_container.winfo_children():
-            #                 if getattr(child, "is_table_row", False):
-            #                     child.destroy()
-
-            # ALWAYS refresh UI
         app.render_device_list()
         app.refresh_status_view()
+
         if name == "flash":
             self.refresh_flash_view(app)
 
-        getattr(app, f"f_{name}").grid(row=0, column=0, sticky="n", padx=20, pady=(0, 10))
+        frame = getattr(app, f"f_{name}", None)
+        if frame:
+            frame.grid(row=0, column=0, sticky="n", padx=20, pady=(0, 10))
+
+        app.last_flash_view = name
 
     def on_mode_change(self, app, choice):
         # Prevent mode change if currently busy
@@ -827,9 +903,10 @@ class UIHandler:
     def hash_config(self, app):
         """Create a stable signature of the software configuration that affects flashing."""
         try:
-            # Here: 'software configuration' => selected vflash file path + dll path + target ECU text
             config_data = {
-                "file": app.dynamic_inputs.get("config_path").get() if app.dynamic_inputs.get("config_path") else "",
+                "file": app.dynamic_inputs.get("config_path").get()
+                if app.dynamic_inputs.get("config_path")
+                else "",
                 "ecu": app.app_state.get("ecu_id"),
                 "mode": app.mode_var.get()
             }

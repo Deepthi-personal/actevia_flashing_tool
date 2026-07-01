@@ -110,7 +110,15 @@ class FlashToolApp(ctk.CTk):
             "packages_loaded": False,   # <-- FEB 3
         }
         # self.engine.sm_config["timeout"] = self.engine_data.get("timeout_ms", 500000)
+
+        # Dynamic input widgets created by UIHandler.rebuild_info_inputs().
+        # handle_apply() reads this dictionary.
         self.dynamic_inputs = {}
+
+        # Manufacturing mode state.
+        self.manufacturing_visible = False
+        self.manufacturing_frame = None
+        self.last_flash_view = "mode"
 
         # Initialize UI
         self.ui_handle.setup_menubar(self)
