@@ -1,0 +1,9 @@
+# CODEOWNERS file for Aptiv repositories
+# This file defines who owns what parts of the codebase and requires their review
+
+# Only require approval for GitHub workflow YAML files by DevSecOps Super Users
+.github/workflows/*.yml @DevSecOps/devsecops-super-users
+.github/ @DevSecOps/devsecops-super-users
+.gitignore @DevSecOps/devsecops-engineers
+.gitattributes @DevSecOps/devsecops-engineers
+

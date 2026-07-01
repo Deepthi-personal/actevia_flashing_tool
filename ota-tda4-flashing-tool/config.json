@@ -1,0 +1,67 @@
+{
+    "vflash_engine": "vflash",
+    "timeout_ms": 50000000,
+    "check_timeout": true,
+    "dll_size_limit": 104857600,
+    "vflash": {
+        "dll_path": "C:\\Program Files (x86)\\Vector vFlash 10\\Bin\\VFlashAutomation64.dll",
+        "vflash_path": "C:\\Actevia\\Flashing\\Arun\\ADAS1_App_C480RC2.vflashpack"
+    },
+    "uds_doip": {
+        "bin_file": "C:\\Actevia\\Flashing\\ActFlashTool\\Cursor_Integration\\integrated_phase123\\firmware.bin"
+    },
+    "tda4_scp": {
+        "tda4_mock": true,
+        "variant": "ospas1",
+        "network": {
+            "ospas1_ip": "10.20.30.150",
+            "ospas2_ip": "1.1.1.2",
+            "tiny_ip": "192.168.1.100",
+            "user": "bas"
+        },
+        "linux": {
+            "interface": "enp0s3",
+            "static_ip": "192.168.1.50",
+            "subnet": "255.255.255.0",
+            "initial_ip": "10.20.30.165"
+        },
+        "src": {
+            "boot_scr": "/home/san/Desktop/TDA4/v3_tda4_vflash/files/demo_boot.scr",
+            "tiny_ifs": "/home/san/Desktop/TDA4/v3_tda4_vflash/files/demo_tiny_os.raw",
+            "dtb": "/home/san/Desktop/TDA4/v3_tda4_vflash/files/demo_device_tree.dtb",
+            "ethfw": "/home/san/Desktop/TDA4/v3_tda4_vflash/files/demo_eth_fw.xer5f",
+            "nor": "/home/san/Desktop/TDA4/v3_tda4_vflash/files/nor_image_sbl.img",
+            "boot0": "/home/san/Desktop/TDA4/v3_tda4_vflash/files/demo_boot_partition.img",
+            "emmc": "/home/san/Desktop/TDA4/v3_tda4_vflash/files/demo_os_image.img"
+        },
+        "dst": {
+            "step3_boot_scr_dst": "/home/bas/Downloads/ecu_files",
+            "step3_remove_qnx_rm": "/home/bas/Downloads/ecu_files",
+            "step4_remove_qnx": "/home/bas/Downloads/ecu_files/test_sampling_rate.txt",
+            "step4_remove_qnx_ls": "/home/bas/Downloads/ecu_files",
+            "step5_copy_tinyqnx_dst": "/home/bas/Downloads/ecu_files",
+            "step5_copy_dtb_ethfw_dst": "/home/bas/Downloads/ecu_files",
+            "step5_copy_ls": "/home/bas/Downloads/ecu_files",
+            "step10_copy_nor_dst": "/home/bas/Downloads/ecu_files",
+            "step10_ls_nor": "/home/bas/Downloads/ecu_files",
+            "step11_flash_nor": "truncate -s 0 /home/bas/Downloads/ecu_files/fake_nor_flash.bin && dd if=/home/bas/Downloads/ecu_files/nor_image_sbl.img of=/home/bas/Downloads/ecu_files/fake_nor_flash.bin bs=64k",
+            "step12_pidin_ar_dsk": "/sbin/devb-sdmmc-am65x blk cache=1m sdmmc partitions=on sdio addr=0x4f80000,irq=35,timing=~hs400,emmc,bs=sscfg=0x8000:fix-sig-vol=1 disk name=emmc blk ramdisk=10m",
+            "step12_boot_copy": "/tmp/",
+            "step12_flash_boot_emmc1": "dd if=/tmp/combined-boot0-coreio.img of=/dev/emmc1",
+            "step12_flash_boot_emmc2": "dd if=/tmp/combined-boot0-coreio.img of=/dev/emmc2",
+            "step13_flash_emmc": "/dev/emmc0"
+        },
+        "cmds": {
+            "step4_remove_qnx": "rm -f {step4_remove_qnx}",
+            "step4_remove_qnx_ls": "ls {step4_remove_qnx_ls} | grep {filename} && echo 'Still exists!' || echo 'Removed successfully'",
+            "step6_sync": "sync && sudo shutdown now",
+            "step10_verify_nor": "ls {step10_ls_nor}/{nor_file} && echo 'Copy successful' || echo 'Copy failed'",
+            "step11_flash_nor": "flashctl -p /dev/fs1 -e && dd if=/tmp/nor_image_sbl.img of=/dev/fs1 bs=64k",
+            "step12_pidin": "pidin ar",
+            "step12_slay": "slay {pid}",
+            "step12_pidin_ar_dsk": "/sbin/devb-sdmmc-am65x blk cache=1m sdmmc partitions=on sdio addr=0x4f80000,irq=35,timing=~hs400,emmc,bs=sscfg=0x8000:fix-sig-vol=1 disk name=emmc blk ramdisk=10m",
+            "step12_flash_boot_emmc1": "dd if=/tmp/combined-boot0-coreio.img of=/dev/emmc1",
+            "step12_flash_boot_emmc2": "dd if=/tmp/combined-boot0-coreio.img of=/dev/emmc2"
+        }
+    }
+}

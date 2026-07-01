@@ -1,0 +1,229 @@
+---
+name: Verification
+on:
+  pull_request:
+    branches: [main]
+    types:
+    - opened
+    - edited
+    - synchronize
+    - reopened
+permissions:
+  actions: read
+  contents: read
+  packages: read
+  issues: write
+  pull-requests: write
+jobs:
+  pr-validation:
+    if: github.event_name == 'pull_request'
+    uses: Aptiv/workflows-library/.github/workflows/pr-validation.yml@v2
+    permissions:
+      pull-requests: write
+      contents: read
+      issues: write
+    with:
+      runner: gh-injected-gpo-linux-medium
+      image: containers.aptv.ghe.com/devsecops/asc/minimal-linux:1.2.2
+      jira-url: ${{ vars.JIRA_URL }}
+      jira-project-keys: 'ITY,FXL'
+      commit-message-pattern: '([A-Z]+-[0-9]+)'
+      required-status: 'WIP,In Review'
+    secrets:
+      JIRA_TOKEN: ${{ secrets.JIRA_PASSWORD }}
+      GHCR_USER: ${{ vars.GHCR_USER }}
+      GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
+  build-validation:
+    permissions:
+      actions: read
+      security-events: write
+      contents: read
+      pull-requests: write
+    needs: pr-validation
+    uses: Aptiv/workflows-library/.github/workflows/build-analyze-windows.yml@v2
+    with:
+      os: 'windows'
+      runner: 'gpo-windows-ota-flashing'
+      analyze-targets: 'C'
+      script: |
+        # ---------------------------------------------------------------------------
+        # Build-validation on the `gpo-windows-ota-flashing` AMI runner.
+        #
+        # The AMI image (built from aptiv-runner-images/projects/gpo/ota-flashingtool)
+        # has already pre-installed:
+        #   - Python + venv with all requirements.txt deps  -> $env:OTA_FLASHTOOL_PYTHON
+        #   - Vector Hardware Driver bundle                 -> registered Windows services
+        #   - Vector vFlash 7 SP3                           -> $env:VFLASH_EXE (bin dir on PATH)
+        #
+        # So this stage no longer downloads/installs anything; it simply invokes
+        # main.py with the AMI-provided vFlash install path.
+        # ---------------------------------------------------------------------------
+        $ErrorActionPreference = 'Stop'
+        if (Get-Variable -Name 'PSNativeCommandUseErrorActionPreference' -ErrorAction SilentlyContinue) {
+          $PSNativeCommandUseErrorActionPreference = $false
+        }
+
+        try {
+          # Refresh PATH so AMI-baked machine env vars are visible in this session.
+          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' +
+                      [Environment]::GetEnvironmentVariable('Path','User')
+
+          $RepoRoot   = if ($env:GITHUB_WORKSPACE -and (Test-Path $env:GITHUB_WORKSPACE)) { $env:GITHUB_WORKSPACE } else { (Get-Location).Path }
+          $MainPyPath = Join-Path $RepoRoot 'main.py'
+          if (-not (Test-Path $MainPyPath)) { throw "main.py not found: $MainPyPath" }
+
+          # AMI-provided interpreter (venv with all deps pre-installed).
+          $VenvPython = $env:OTA_FLASHTOOL_PYTHON
+          if ([string]::IsNullOrWhiteSpace($VenvPython) -or -not (Test-Path $VenvPython -PathType Leaf)) {
+            throw "OTA_FLASHTOOL_PYTHON env var is not set or points to a missing file ('$VenvPython'). The AMI's Configure-PythonPackages.ps1 provisioner did not run successfully."
+          }
+          Write-Host "Using AMI venv interpreter: $VenvPython"
+
+          # AMI-provided vFlash install path.
+          $VflashExe = $env:VFLASH_EXE
+          if ([string]::IsNullOrWhiteSpace($VflashExe) -or -not (Test-Path $VflashExe -PathType Leaf)) {
+            throw "VFLASH_EXE env var is not set or points to a missing file ('$VflashExe'). The AMI's Configure-Vflash.ps1 provisioner did not run successfully."
+          }
+          $VflashInstallDir = Split-Path -Parent $VflashExe
+          Write-Host "Using AMI vFlash install path: $VflashExe"
+          Write-Host "vFlash bin directory          : $VflashInstallDir"
+
+          # ---------------------------------------------------------------------------
+          # CI diagnostics (per internal Build Environment Setup Guide):
+          #   - log Python version
+          #   - log pip version
+          #   - log installed packages (frozen)
+          #   - verify dependencies still match requirements.txt (drift detection)
+          # The "clean venv per build" recommendation is intentionally skipped:
+          # this stage runs on the `gpo-windows-ota-flashing` AMI whose venv is
+          # baked at image-build time (Configure-PythonPackages.ps1) precisely so
+          # PRs do NOT pay the pip-install cost. To rebuild the venv per PR, bump
+          # the AMI instead of reverting this script.
+          # ---------------------------------------------------------------------------
+          Write-Host "===== Build environment diagnostics ====="
+          $prevEAP = $ErrorActionPreference
+          $ErrorActionPreference = 'Continue'
+
+          Write-Host "--- Python version ---"
+          & $VenvPython --version 2>&1 | ForEach-Object { Write-Host $_ }
+          & $VenvPython -c "import sys; print('executable:', sys.executable); print('prefix:', sys.prefix); print('base_prefix:', sys.base_prefix); print('in_venv:', sys.prefix != sys.base_prefix)" 2>&1 | ForEach-Object { Write-Host $_ }
+
+          Write-Host "--- pip version ---"
+          & $VenvPython -m pip --version 2>&1 | ForEach-Object { Write-Host $_ }
+
+          Write-Host "--- Installed packages (pip freeze) ---"
+          & $VenvPython -m pip freeze 2>&1 | ForEach-Object { Write-Host $_ }
+
+          # Drift check: verify the AMI-baked venv still satisfies the requirements.txt
+          # in this PR. If the PR adds/changes deps, pip will emit a warning here and
+          # we surface it loudly so the AMI can be rebuilt before merge.
+          $RequirementsPath = Join-Path $RepoRoot 'requirements.txt'
+          if (Test-Path $RequirementsPath -PathType Leaf) {
+            Write-Host "--- Dependency drift check (pip install --dry-run -r requirements.txt) ---"
+            $dryRunOutput = & $VenvPython -m pip install --dry-run --no-deps --quiet -r $RequirementsPath 2>&1
+            $dryExit = $LASTEXITCODE
+            $dryRunOutput | ForEach-Object { Write-Host $_ }
+            $wouldInstall = $dryRunOutput | Where-Object { $_ -match '^Would install' }
+            if ($dryExit -ne 0) {
+              Write-Host "WARNING: dependency drift check exited $dryExit. Inspect the output above."
+            } elseif ($wouldInstall) {
+              Write-Host "WARNING: AMI venv is OUT OF SYNC with requirements.txt in this PR."
+              Write-Host "         pip would install: $wouldInstall"
+              Write-Host "         Rebuild the gpo-windows-ota-flashing AMI to pick up the new pins."
+            } else {
+              Write-Host "OK: AMI venv satisfies requirements.txt (no drift)."
+            }
+          } else {
+            Write-Host "WARNING: requirements.txt not found at $RequirementsPath; skipping drift check."
+          }
+          $ErrorActionPreference = $prevEAP
+          Write-Host "===== End diagnostics ====="
+
+          # Smoke-test main.py CLI entrypoint.
+          Write-Host "Validating main.py CLI entrypoint..."
+          $ErrorActionPreference = 'Continue'
+          & $VenvPython $MainPyPath --help 2>&1 | ForEach-Object { Write-Host $_ }
+          $helpExit = $LASTEXITCODE
+          $ErrorActionPreference = $prevEAP
+          if ($helpExit -ne 0) {
+            Write-Host "WARNING: main.py --help exited $helpExit. Tool may not support --help; continuing."
+          }
+
+          # Resolve the .vflashpack to flash. Default = the dummy fixture
+          # committed at tests/fixtures/dummy.vflashpack (used purely to exercise
+          # main.py's vflash code path on CI; contains no real firmware).
+          # Override by exporting VFLASH_PACK_PATH on the runner / workflow.
+          if ([string]::IsNullOrWhiteSpace($env:VFLASH_PACK_PATH)) {
+            $env:VFLASH_PACK_PATH = Join-Path $RepoRoot 'tests\fixtures\dummy.vflashpack'
+          }
+          if (-not (Test-Path $env:VFLASH_PACK_PATH -PathType Leaf)) {
+            throw ".vflashpack not found: $env:VFLASH_PACK_PATH"
+          }
+          Write-Host "vFlash pack: $env:VFLASH_PACK_PATH"
+
+          Write-Host "Running: main.py vflash --config $env:VFLASH_PACK_PATH"
+          $ErrorActionPreference = 'Continue'
+          & $VenvPython $MainPyPath vflash --config $env:VFLASH_PACK_PATH 2>&1 | ForEach-Object { Write-Host $_ }
+          $mainExit = $LASTEXITCODE
+          $ErrorActionPreference = $prevEAP
+          Write-Host "main.py vflash exit code: $mainExit"
+
+          # CI runners have no Vector CAN/LIN hardware physically connected,
+          # so vFlashInitialize / vFlashStart are expected to fail. Treat
+          # main.py's exit code as informational unless the caller explicitly
+          # opts in to strict mode by setting REQUIRE_FLASH_SUCCESS=true (only
+          # meaningful on dedicated bench runners with real hardware).
+          if ($mainExit -ne 0) {
+            if ($env:REQUIRE_FLASH_SUCCESS -eq 'true') {
+              throw "main.py vflash exited with code $mainExit (REQUIRE_FLASH_SUCCESS=true)"
+            } else {
+              Write-Host "WARNING: main.py vflash exited $mainExit. Non-fatal on CI (no Vector hardware connected). Set REQUIRE_FLASH_SUCCESS=true on bench runners to enforce zero-exit."
+            }
+          }
+
+          Write-Host "Build validation completed successfully."
+
+        } catch {
+          Write-Host "BUILD ERROR: $($_.Exception.Message)"
+          Write-Host "Location  : $($_.InvocationInfo.PositionMessage)"
+          Write-Host $_.ScriptStackTrace
+          exit 1
+        }
+      jira-jql: "project in (ITY,FXL) AND issuetype in (Defect, Problem) AND status in ('Triage', 'WIP', 'Verifying', 'Identified', 'Open', 'Planned', 'In Review') AND labels in (warnings_justification)"
+      pipeline-type: 'pre-merge'
+      build-type: 'build'
+      analyze-type: 'all'
+      compiler-name: 'all'
+      luci_cli_version: 'v0.3.7'
+      cov-cli_version: 'master'
+      sarif-enabled: true
+      artifact-name: 'ota-flashing-tool-build-analyze'
+      # additional-artifacts: |
+      #   bazel-out-artifacts.tar.gz
+      #   bazel-bin-artifacts.tar.gz
+      lfs-enabled: false
+      publish-metrics-enabled: false
+    secrets:
+      APP_ID: ${{ secrets.DSO_BOT_APP_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.DSO_BOT_PRIVATE_KEY }}
+      GHCR_USER: ${{ vars.GHCR_USER }}
+      GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
+      CONTEXT_SECRETS: >-
+        {
+          "JFROG_USERNAME": "${{ secrets.JFROG_USERNAME }}",
+          "JFROG_PASSWORD": "${{ secrets.JFROG_PASSWORD }}",
+          "APTIV_USERNAME": "${{ secrets.APTIV_GIT_USER }}",
+          "APTIV_PASSWORD": "${{ secrets.APTIV_GIT_TOKEN }}",
+          "GHCR_TOKEN": "${{ secrets.GHCR_TOKEN }}",
+          "GHCR_USER": "${{ vars.GHCR_USER }}"
+        }
+  validate:
+    needs: build-validation
+    uses: Aptiv/workflows-library/.github/workflows/validate-remote.yml@v2
+    with:
+      caller_repo: ${{ github.repository }}
+      base_sha: ${{ github.event.pull_request.base.sha }}
+      head_sha: ${{ github.event.pull_request.head.sha }}
+    secrets:
+      APP_ID: ${{ secrets.DSO_BOT_APP_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.DSO_BOT_PRIVATE_KEY }}

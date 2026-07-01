@@ -1,0 +1,115 @@
+version: 1
+disable_existing_loggers: false
+
+formatters:
+  standard:
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(filename)s:%(lineno)d - %(message)s"
+  console_fmt:
+    format: "%(asctime)s - %(levelname)s - %(message)s"
+
+handlers:
+  # -------------------------
+  # Console (HMI / CLI)
+  # -------------------------
+  console:
+    class: utils.logger.ProgressAwareStreamHandler
+    level: DEBUG
+    formatter: console_fmt
+    stream: ext://sys.stdout
+
+  # -------------------------
+  # vflash log file
+  # -------------------------
+#  vflash_file:
+#    class: logging.handlers.RotatingFileHandler
+#    level: DEBUG
+#    formatter: standard
+#    filename: dummy.log
+#    maxBytes: 1048576
+#    backupCount: 5
+#    encoding: utf8
+
+  # -------------------------
+  # Application log
+  # -------------------------
+#  app_file:
+#    class: logging.handlers.RotatingFileHandler
+#    level: DEBUG
+#    formatter: standard
+#    filename: application.log
+#    maxBytes: 1048576
+#    backupCount: 5
+#    encoding: utf8
+
+  # -------------------------
+  # UDS-only log (LIGHT)
+  # -------------------------
+#  uds_file:
+#    class: logging.handlers.RotatingFileHandler
+#    level: DEBUG            # ⚠️ IMPORTANT (not DEBUG)
+#    formatter: standard
+#    filename: udsoncan.log
+#    maxBytes: 1048576
+#    backupCount: 3
+#    encoding: utf8
+
+  # -------------------------
+  # DoIP-only log (LIGHT)
+  # -------------------------
+#  doip_file:
+#    class: logging.handlers.RotatingFileHandler
+#    level: DEBUG
+#    formatter: standard
+#    filename: doip.log
+#    maxBytes: 1048576
+#    backupCount: 3
+#    encoding: utf8
+
+  # -------------------------
+  # Combined protocol log
+  # -------------------------
+#  protocol_combined_file:
+#    class: logging.handlers.RotatingFileHandler
+#    level: DEBUG
+#    formatter: standard
+#    filename: udsoncan_doip.log
+#    maxBytes: 1048576
+#    backupCount: 3
+#    encoding: utf8
+  # -------------------------
+  # Generic combined log
+  # -------------------------
+#  generic_file:
+#    class: logging.handlers.RotatingFileHandler
+#    level: DEBUG
+#    formatter: standard
+#    filename: generic_logs.log
+#    maxBytes: 1048576
+#    backupCount: 5
+#    encoding: utf8
+
+
+loggers:
+  flash:
+    level: DEBUG
+#    handlers: [console]
+    propagate: true
+
+#  hmi.flash_tool_app:
+#    level: DEBUG
+#    handlers: [console]
+#    propagate: true
+
+  UdsClient:
+    level: INFO
+#    handlers: [console]
+    propagate: true
+
+  doipclient:
+    level: INFO
+#    handlers: [console]
+    propagate: true
+
+root:
+  level: DEBUG
+  handlers: [console]

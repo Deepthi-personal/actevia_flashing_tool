@@ -1,0 +1,73 @@
+app:
+  title: "ECU Flashing Tool"
+  sidebar_title: "Flash Controls"
+
+flash_modes:
+  vflash: "vflash"
+  tda4scp: "TDA4-SCP"
+  uds_doip: "TDA4"
+
+navigation:
+  mode: "Flash Mode"
+  info: "Project Config"
+  flash: "Flashing"
+  logs: "Logs & Report"
+
+mode_frame:
+  title: "Select Flashing Mode"
+  next_button: "Next"
+
+info_frame:
+  title: "Project Configuration"
+  apply_button: "Apply Settings"
+  next_button: "Next"
+
+flash_frame:
+  ecu_status_pending: "Status: Configuration Pending"
+  timer_label: "Session Time: 00:00"
+  start_button: "Start Flash"
+  abort_button: "Abort"
+  progress_percent: "0%"
+
+logs_frame:
+  export_button: "Export Trace Logs"
+
+trace_log:
+  header: "TRACE LOGS"
+  clear_button: "Clear Logs"
+
+status:
+  idle: "IDLE"
+  running: "RUNNING"
+  error: "ERROR"
+  success: "SUCCESS"
+
+messages:
+  app_launched: "Application launched"
+  mode_selected: "Flash Mode selected: {mode}"
+  config_applied: "Configuration Applied."
+  flashing_completed: "Flashing Completed Successfully"
+  flashing_failed: "Failed: {error}"
+  warning_config: "Please apply configuration first."
+  error_title: "Error"
+  flash_error_title: "Flash Error"
+  flashing_failed_msg: "Flashing Failed"
+  success_title: "Success"
+  flashing_complete_msg: "Flashing Complete!"
+  export_success: "Logs saved successfully!"
+  export_title: "Export"
+
+input_labels:
+  load_dll: "Load DLL:"
+  load_vflash: "Load vFlashpack:"
+  com_port: "COM Port:"
+  binary_file: "Binary File:"
+
+browse_buttons:
+  browse: "Browse"
+
+file_dialog:
+  dll_filter: "DLL"
+  dll_ext: "*.dll"
+  vflash_filter: "vFlash"
+  vflash_ext: "*.vflashpack"
