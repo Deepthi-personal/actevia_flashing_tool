@@ -1,0 +1,18 @@
+[2026-07-02 07:01:19,246] - [__main__] - [INFO] - Flash Tool Application starting | Session ID: 981e967d-f9d6-4b5f-be5a-b3eb43ba7700
+[2026-07-02 07:01:19,246] - [__main__] - [DEBUG] - Defaulting to GUI...
+[2026-07-02 07:01:20,268] - [db.db_handler] - [DEBUG] - Table FlashHistory created successfully.
+[2026-07-02 07:01:20,453] - [hmi.flash_tool_app] - [DEBUG] - Default vFlash paths loaded from config_path.json
+[2026-07-02 07:01:20,453] - [hmi.flash_tool_app] - [INFO] - Application launched
+[2026-07-02 07:01:26,654] - [hmi.flash_tool_app] - [INFO] - Navigated to project_selection
+[2026-07-02 07:01:28,038] - [hmi.flash_tool_app] - [INFO] - Navigated to connect_board
+[2026-07-02 07:01:35,116] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 07:01:35,116] - [hmi.flash_tool_app] - [INFO] - REAL BOARD CONNECTION
+[2026-07-02 07:01:35,116] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 07:01:35,128] - [hmi.flash_tool_app] - [INFO] - Attempting to connect to board at IP: 192.168.1.50
+[2026-07-02 07:01:35,181] - [hmi.flash_tool_app] - [INFO] - Step 1: Pinging board...
+[2026-07-02 07:01:35,201] - [hmi.flash_tool_app] - [ERROR] - ✗ Connection error: 'ManufacturingBackend' object has no attribute 'ping_host_real'
+[2026-07-02 07:05:08,426] - [db.db_handler] - [DEBUG] - Database connection closed successfully.
+[2026-07-02 07:05:08,426] - [hmi.flash_tool_app] - [DEBUG] - Executing final destroy...
+[2026-07-02 07:05:08,426] - [core.flashing_engine] - [DEBUG] - [CLEANING UP delink=True]
+[2026-07-02 07:05:08,442] - [hal.vector_vflash] - [DEBUG] - Shutting down...
+[2026-07-02 07:05:08,444] - [hal.vector_vflash] - [DEBUG] - System shutdown complete

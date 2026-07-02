@@ -1,0 +1,11 @@
+2026-07-02 13:32:30,960 - hmi.flash_tool_app - DEBUG - Default vFlash paths loaded from config_path.json
+2026-07-02 13:32:30,966 - hmi.flash_tool_app - INFO - Application launched
+2026-07-02 13:32:34,376 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-02 13:32:36,126 - hmi.flash_tool_app - INFO - Navigated to connect_board
+2026-07-02 13:32:38,649 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-02 13:32:38,661 - hmi.flash_tool_app - INFO - SCANNING NETWORK FOR BOARDS
+2026-07-02 13:32:38,665 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-02 13:32:49,727 - hmi.flash_tool_app - DEBUG - Executing final destroy...
+2026-07-02 13:32:49,727 - core.flashing_engine - DEBUG - [CLEANING UP delink=True]
+2026-07-02 13:32:49,727 - hal.vector_vflash - DEBUG - Shutting down...
+2026-07-02 13:32:49,727 - hal.vector_vflash - DEBUG - System shutdown complete

@@ -1,0 +1,42 @@
+[2026-07-01 15:35:35,479] - [__main__] - [INFO] - Flash Tool Application starting | Session ID: a0452a80-a0d5-4688-be4c-ad2a8b02da2e
+[2026-07-01 15:35:35,482] - [__main__] - [DEBUG] - Defaulting to GUI...
+[2026-07-01 15:35:35,862] - [db.db_handler] - [DEBUG] - Table FlashHistory created successfully.
+[2026-07-01 15:35:36,016] - [hmi.flash_tool_app] - [DEBUG] - Default vFlash paths loaded from config_path.json
+[2026-07-01 15:35:36,022] - [hmi.flash_tool_app] - [INFO] - Application launched
+[2026-07-01 15:35:39,401] - [hmi.flash_tool_app] - [INFO] - Navigated to project_selection
+[2026-07-01 15:35:40,805] - [hmi.flash_tool_app] - [INFO] - Navigated to step_1
+[2026-07-01 15:35:47,183] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-01 15:35:47,199] - [hmi.flash_tool_app] - [INFO] - DELETE COMPLETE EMMC OPERATION
+[2026-07-01 15:35:47,199] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-01 15:35:47,208] - [hmi.flash_tool_app] - [INFO] - Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+[2026-07-01 15:35:47,208] - [hmi.flash_tool_app] - [WARNING] - This will erase all data on the EMMC device
+[2026-07-01 15:35:52,046] - [hmi.flash_tool_app] - [INFO] - Starting Delete Complete EMMC...
+[2026-07-01 15:35:52,046] - [hmi.flash_tool_app] - [DEBUG] - Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+[2026-07-01 15:35:52,056] - [hmi.flash_tool_app] - [WARNING] - Running in simulation mode on Windows
+[2026-07-01 15:35:52,056] - [hmi.flash_tool_app] - [INFO] - Simulating Delete Complete EMMC...
+[2026-07-01 15:35:52,357] - [hmi.flash_tool_app] - [INFO] -   Initializing... (25%)
+[2026-07-01 15:35:52,662] - [hmi.flash_tool_app] - [INFO] -   Processing... (50%)
+[2026-07-01 15:35:52,967] - [hmi.flash_tool_app] - [INFO] -   Validating... (75%)
+[2026-07-01 15:35:53,271] - [hmi.flash_tool_app] - [INFO] -   Finalizing... (100%)
+[2026-07-01 15:35:53,271] - [hmi.flash_tool_app] - [INFO] - Delete Complete EMMC completed successfully (simulated)
+[2026-07-01 15:35:57,308] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-01 15:35:57,308] - [hmi.flash_tool_app] - [INFO] - SET UNLOCK BOOT0 & BOOT1 OPERATION
+[2026-07-01 15:35:57,324] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-01 15:35:57,324] - [hmi.flash_tool_app] - [INFO] - Command: ./qnx_emmc_ext_csd_aptiv -w 179 0x49
+[2026-07-01 15:35:57,324] - [hmi.flash_tool_app] - [INFO] - Writing to EMMC EXT CSD register 179 with value 0x49
+[2026-07-01 15:35:57,324] - [hmi.flash_tool_app] - [INFO] - This will unlock Boot0 and Boot1 partitions
+[2026-07-01 15:35:58,878] - [hmi.flash_tool_app] - [INFO] - Starting Set Unlock Boot0 and Boot1...
+[2026-07-01 15:35:58,878] - [hmi.flash_tool_app] - [DEBUG] - Command: echo 'Simulating unlock boot0 and boot1'
+[2026-07-01 15:35:58,878] - [hmi.flash_tool_app] - [WARNING] - Running in simulation mode on Windows
+[2026-07-01 15:35:58,878] - [hmi.flash_tool_app] - [INFO] - Simulating Set Unlock Boot0 and Boot1...
+[2026-07-01 15:35:59,186] - [hmi.flash_tool_app] - [INFO] -   Initializing... (25%)
+[2026-07-01 15:35:59,491] - [hmi.flash_tool_app] - [INFO] -   Processing... (50%)
+[2026-07-01 15:35:59,795] - [hmi.flash_tool_app] - [INFO] -   Validating... (75%)
+[2026-07-01 15:36:00,100] - [hmi.flash_tool_app] - [INFO] -   Finalizing... (100%)
+[2026-07-01 15:36:00,100] - [hmi.flash_tool_app] - [INFO] - Set Unlock Boot0 and Boot1 completed successfully (simulated)
+[2026-07-01 15:36:00,100] - [hmi.flash_tool_app] - [INFO] - Boot0 and Boot1 unlocked successfully
+[2026-07-01 15:39:44,684] - [db.db_handler] - [DEBUG] - Database connection closed successfully.
+[2026-07-01 15:39:44,684] - [hmi.flash_tool_app] - [DEBUG] - Executing final destroy...
+[2026-07-01 15:39:44,684] - [core.flashing_engine] - [DEBUG] - [CLEANING UP delink=True]
+[2026-07-01 15:39:44,684] - [hal.vector_vflash] - [DEBUG] - Shutting down...
+[2026-07-01 15:39:44,684] - [hal.vector_vflash] - [DEBUG] - System shutdown complete

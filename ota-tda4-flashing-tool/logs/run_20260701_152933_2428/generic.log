@@ -1,0 +1,50 @@
+[2026-07-01 15:29:33,944] - [__main__] - [INFO] - Flash Tool Application starting | Session ID: 48e65d02-dcd2-42d7-bd0f-a5c19e0258ff
+[2026-07-01 15:29:33,947] - [__main__] - [DEBUG] - Defaulting to GUI...
+[2026-07-01 15:29:34,245] - [db.db_handler] - [DEBUG] - Table FlashHistory created successfully.
+[2026-07-01 15:29:34,366] - [hmi.flash_tool_app] - [DEBUG] - Default vFlash paths loaded from config_path.json
+[2026-07-01 15:29:34,372] - [hmi.flash_tool_app] - [INFO] - Application launched
+[2026-07-01 15:29:37,961] - [hmi.flash_tool_app] - [INFO] - Navigated to project_selection
+[2026-07-01 15:29:39,418] - [hmi.flash_tool_app] - [INFO] - Navigated to step_1
+[2026-07-01 15:29:39,690] - [hmi.flash_tool_app] - [INFO] - Navigated to step_1
+[2026-07-01 15:29:45,746] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-01 15:29:45,756] - [hmi.flash_tool_app] - [INFO] - DELETE COMPLETE EMMC OPERATION
+[2026-07-01 15:29:45,756] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-01 15:29:53,673] - [hmi.flash_tool_app] - [INFO] - Starting Delete Complete EMMC...
+[2026-07-01 15:29:53,673] - [hmi.flash_tool_app] - [DEBUG] - Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+[2026-07-01 15:29:53,673] - [hmi.flash_tool_app] - [WARNING] - Running in simulation mode on Windows
+[2026-07-01 15:29:53,673] - [hmi.flash_tool_app] - [INFO] - Simulating Delete Complete EMMC...
+[2026-07-01 15:29:53,984] - [hmi.flash_tool_app] - [INFO] -   Initializing... (25%)
+[2026-07-01 15:29:54,289] - [hmi.flash_tool_app] - [INFO] -   Processing... (50%)
+[2026-07-01 15:29:54,597] - [hmi.flash_tool_app] - [INFO] -   Validating... (75%)
+[2026-07-01 15:29:54,904] - [hmi.flash_tool_app] - [INFO] -   Finalizing... (100%)
+[2026-07-01 15:29:54,904] - [hmi.flash_tool_app] - [INFO] - Delete Complete EMMC completed successfully (simulated)
+[2026-07-01 15:30:05,022] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-01 15:30:05,022] - [hmi.flash_tool_app] - [INFO] - SET UNLOCK BOOT0 & BOOT1 OPERATION
+[2026-07-01 15:30:05,022] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-01 15:30:07,588] - [hmi.flash_tool_app] - [INFO] - Starting Set Unlock Boot0 and Boot1...
+[2026-07-01 15:30:07,588] - [hmi.flash_tool_app] - [DEBUG] - Command: echo 'Simulating unlock boot0 and boot1'
+[2026-07-01 15:30:07,588] - [hmi.flash_tool_app] - [WARNING] - Running in simulation mode on Windows
+[2026-07-01 15:30:07,602] - [hmi.flash_tool_app] - [INFO] - Simulating Set Unlock Boot0 and Boot1...
+[2026-07-01 15:30:07,908] - [hmi.flash_tool_app] - [INFO] -   Initializing... (25%)
+[2026-07-01 15:30:08,209] - [hmi.flash_tool_app] - [INFO] -   Processing... (50%)
+[2026-07-01 15:30:08,516] - [hmi.flash_tool_app] - [INFO] -   Validating... (75%)
+[2026-07-01 15:30:08,817] - [hmi.flash_tool_app] - [INFO] -   Finalizing... (100%)
+[2026-07-01 15:30:08,817] - [hmi.flash_tool_app] - [INFO] - Set Unlock Boot0 and Boot1 completed successfully (simulated)
+[2026-07-01 15:30:18,053] - [hmi.flash_tool_app] - [INFO] - Navigated to step_2
+[2026-07-01 15:30:18,847] - [hmi.flash_tool_app] - [INFO] - Navigated to step_1
+[2026-07-01 15:30:28,080] - [hmi.flash_tool_app] - [INFO] - Navigated to step_2
+[2026-07-01 15:30:28,941] - [hmi.flash_tool_app] - [INFO] - Navigated to step_2
+[2026-07-01 15:30:29,888] - [hmi.flash_tool_app] - [INFO] - Navigated to step_3
+[2026-07-01 15:30:30,431] - [hmi.flash_tool_app] - [INFO] - Navigated to step_4
+[2026-07-01 15:30:31,060] - [hmi.flash_tool_app] - [INFO] - Navigated to step_5
+[2026-07-01 15:30:31,565] - [hmi.flash_tool_app] - [INFO] - Navigated to step_6
+[2026-07-01 15:30:34,378] - [hmi.flash_tool_app] - [INFO] - Navigated to step_1
+[2026-07-01 15:33:53,557] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-01 15:33:53,557] - [hmi.flash_tool_app] - [INFO] - FILE TRANSFER OPERATION
+[2026-07-01 15:33:53,557] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-01 15:33:55,605] - [hmi.flash_tool_app] - [WARNING] - File transfer cancelled by user
+[2026-07-01 15:35:31,213] - [db.db_handler] - [DEBUG] - Database connection closed successfully.
+[2026-07-01 15:35:31,213] - [hmi.flash_tool_app] - [DEBUG] - Executing final destroy...
+[2026-07-01 15:35:31,213] - [core.flashing_engine] - [DEBUG] - [CLEANING UP delink=True]
+[2026-07-01 15:35:31,213] - [hal.vector_vflash] - [DEBUG] - Shutting down...
+[2026-07-01 15:35:31,230] - [hal.vector_vflash] - [DEBUG] - System shutdown complete

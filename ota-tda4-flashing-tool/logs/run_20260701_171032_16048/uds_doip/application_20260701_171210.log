@@ -1,0 +1,33 @@
+2026-07-01 17:12:10,333 - hmi.flash_tool_app - DEBUG - Default binary paths loaded from config_path.json
+2026-07-01 17:12:10,353 - flash - DEBUG - [BUS] STATUS_LOG -> State: IDLE
+2026-07-01 17:12:15,263 - hmi.flash_tool_app - INFO - Workflow unlocked
+2026-07-01 17:12:19,509 - hmi.flash_tool_app - ERROR - Apply failed: Invalid input file paths
+2026-07-01 17:12:21,208 - hmi.flash_tool_app - INFO - Workflow unlocked
+2026-07-01 17:12:27,842 - hmi.flash_tool_app - INFO - Configuration Applied.
+2026-07-01 17:12:58,121 - hmi.flash_tool_app - INFO - Manufacturing screen opened
+2026-07-01 17:13:02,755 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 17:13:15,013 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 17:13:17,146 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 17:13:35,715 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 17:13:45,453 - hmi.flash_tool_app - INFO - Navigated to step_2
+2026-07-01 17:13:50,268 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 17:14:35,905 - hmi.flash_tool_app - INFO - Searching for DoIP devices...
+2026-07-01 17:14:35,914 - flash - DEBUG - [BUS] STATUS_LOG -> DISCOVERING -> UDP_BROADCAST_START 
+2026-07-01 17:14:35,937 - flash - DEBUG - [BUS] STATUS_LOG -> Broadcasting UDP Discovery...
+2026-07-01 17:14:38,950 - flash - DEBUG - [BUS] HW_NOT_FOUND -> No ECU responded.
+2026-07-01 17:14:38,954 - flash - DEBUG - [BUS] STATUS_LOG -> DISCOVERING -> UDP_BROADCAST_COMPLETE 
+2026-07-01 17:14:38,969 - flash - DEBUG - [BUS] STATUS_LOG -> DISCOVERING -> DISCOVERY_FAILED 
+2026-07-01 17:14:38,990 - flash - DEBUG - [BUS] UI_NOTIFY -> Discovery finished: No devices.
+2026-07-01 17:15:14,763 - hmi.flash_tool_app - INFO - Manufacturing screen opened
+2026-07-01 17:18:53,334 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 17:21:27,824 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 17:28:10,117 - hmi.flash_tool_app - INFO - Navigated to step_2
+2026-07-01 17:28:13,449 - hmi.flash_tool_app - INFO - Navigated to step_3
+2026-07-01 17:28:13,878 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 17:28:33,756 - hmi.flash_tool_app - INFO - Navigated to step_2
+2026-07-01 17:28:34,442 - hmi.flash_tool_app - INFO - Navigated to step_3
+2026-07-01 17:28:35,352 - hmi.flash_tool_app - INFO - Navigated to step_4
+2026-07-01 17:28:35,969 - hmi.flash_tool_app - INFO - Navigated to step_5
+2026-07-01 17:28:37,667 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 17:30:28,627 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 18:12:32,920 - hmi.flash_tool_app - DEBUG - Executing final destroy...

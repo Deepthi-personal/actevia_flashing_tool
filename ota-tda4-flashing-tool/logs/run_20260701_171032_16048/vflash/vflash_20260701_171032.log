@@ -1,0 +1,49 @@
+2026-07-01 17:10:32,808 - hmi.flash_tool_app - DEBUG - Default vFlash paths loaded from config_path.json
+2026-07-01 17:10:32,817 - hmi.flash_tool_app - INFO - Application launched
+2026-07-01 17:10:36,621 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 17:10:40,746 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 17:11:00,550 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 17:11:00,550 - hmi.flash_tool_app - INFO - FILE TRANSFER OPERATION
+2026-07-01 17:11:00,566 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 17:11:00,566 - hmi.flash_tool_app - INFO - Step 1: Checking board connection...
+2026-07-01 17:11:00,609 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 17:11:00,609 - hmi.flash_tool_app - INFO - CHECKING BOARD CONNECTION
+2026-07-01 17:11:00,609 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 17:11:00,609 - hmi.flash_tool_app - INFO - Checking known board IPs: 192.168.1.50, 192.168.1.100
+2026-07-01 17:11:00,623 - hmi.flash_tool_app - INFO - Checking IP: 192.168.1.50
+2026-07-01 17:11:00,626 - hmi.flash_tool_app - INFO - Pinging 192.168.1.50...
+2026-07-01 17:11:02,489 - hmi.flash_tool_app - WARNING - ✗ 192.168.1.50 is not reachable
+2026-07-01 17:11:02,489 - hmi.flash_tool_app - INFO - Checking IP: 192.168.1.100
+2026-07-01 17:11:02,489 - hmi.flash_tool_app - INFO - Pinging 192.168.1.100...
+2026-07-01 17:11:04,481 - hmi.flash_tool_app - WARNING - ✗ 192.168.1.100 is not reachable
+2026-07-01 17:11:04,481 - hmi.flash_tool_app - ERROR - ✗ No board found at known IP addresses
+2026-07-01 17:11:04,481 - hmi.flash_tool_app - ERROR - No board found at known IP addresses (192.168.1.50, 192.168.1.100)
+2026-07-01 17:12:10,240 - core.flashing_engine - DEBUG - [CLEANING UP delink=True]
+2026-07-01 17:12:10,240 - hal.vector_vflash - DEBUG - Shutting down...
+2026-07-01 17:12:10,240 - hal.vector_vflash - DEBUG - System shutdown complete
+2026-07-01 17:12:10,333 - hmi.flash_tool_app - DEBUG - Default binary paths loaded from config_path.json
+2026-07-01 17:12:15,256 - hmi.flash_tool_app - INFO - Workflow unlocked
+2026-07-01 17:12:19,508 - hmi.flash_tool_app - ERROR - Apply failed: Invalid input file paths
+2026-07-01 17:12:21,202 - hmi.flash_tool_app - INFO - Workflow unlocked
+2026-07-01 17:12:27,842 - hmi.flash_tool_app - INFO - Configuration Applied.
+2026-07-01 17:12:58,121 - hmi.flash_tool_app - INFO - Manufacturing screen opened
+2026-07-01 17:13:02,754 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 17:13:15,013 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 17:13:17,146 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 17:13:35,715 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 17:13:45,453 - hmi.flash_tool_app - INFO - Navigated to step_2
+2026-07-01 17:13:50,268 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 17:14:35,905 - hmi.flash_tool_app - INFO - Searching for DoIP devices...
+2026-07-01 17:15:14,763 - hmi.flash_tool_app - INFO - Manufacturing screen opened
+2026-07-01 17:18:53,334 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 17:21:27,824 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 17:28:10,117 - hmi.flash_tool_app - INFO - Navigated to step_2
+2026-07-01 17:28:13,449 - hmi.flash_tool_app - INFO - Navigated to step_3
+2026-07-01 17:28:13,878 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 17:28:33,756 - hmi.flash_tool_app - INFO - Navigated to step_2
+2026-07-01 17:28:34,442 - hmi.flash_tool_app - INFO - Navigated to step_3
+2026-07-01 17:28:35,352 - hmi.flash_tool_app - INFO - Navigated to step_4
+2026-07-01 17:28:35,969 - hmi.flash_tool_app - INFO - Navigated to step_5
+2026-07-01 17:28:37,667 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 17:30:28,627 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 18:12:32,920 - hmi.flash_tool_app - DEBUG - Executing final destroy...

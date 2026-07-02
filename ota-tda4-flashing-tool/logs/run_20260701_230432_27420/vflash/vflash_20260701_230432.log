@@ -1,0 +1,56 @@
+2026-07-01 23:04:32,563 - hmi.flash_tool_app - DEBUG - Default vFlash paths loaded from config_path.json
+2026-07-01 23:04:32,571 - hmi.flash_tool_app - INFO - Application launched
+2026-07-01 23:04:36,481 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 23:04:40,978 - hmi.flash_tool_app - INFO - Navigated to connect_board
+2026-07-01 23:04:48,707 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:04:48,715 - hmi.flash_tool_app - INFO - SCANNING FOR BOARDS
+2026-07-01 23:04:48,715 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:04:48,742 - hmi.flash_tool_app - INFO - Checking IP: 192.168.1.50
+2026-07-01 23:04:48,744 - hmi.flash_tool_app - INFO - Pinging 192.168.1.50...
+2026-07-01 23:04:49,973 - hmi.flash_tool_app - INFO - ✓ 192.168.1.50 is reachable
+2026-07-01 23:04:49,973 - hmi.flash_tool_app - INFO - ✓ Board detected at 192.168.1.50
+2026-07-01 23:04:49,973 - hmi.flash_tool_app - INFO - Checking IP: 192.168.1.100
+2026-07-01 23:04:49,973 - hmi.flash_tool_app - INFO - Pinging 192.168.1.100...
+2026-07-01 23:04:51,465 - hmi.flash_tool_app - INFO - ✓ 192.168.1.100 is reachable
+2026-07-01 23:04:51,480 - hmi.flash_tool_app - INFO - ✓ Board detected at 192.168.1.100
+2026-07-01 23:04:51,480 - hmi.flash_tool_app - INFO - Checking IP: 192.168.1.150
+2026-07-01 23:04:51,480 - hmi.flash_tool_app - INFO - Pinging 192.168.1.150...
+2026-07-01 23:04:52,961 - hmi.flash_tool_app - INFO - ✓ 192.168.1.150 is reachable
+2026-07-01 23:04:52,961 - hmi.flash_tool_app - INFO - ✓ Board detected at 192.168.1.150
+2026-07-01 23:04:52,961 - hmi.flash_tool_app - INFO - Checking IP: 192.168.1.200
+2026-07-01 23:04:52,977 - hmi.flash_tool_app - INFO - Pinging 192.168.1.200...
+2026-07-01 23:04:54,462 - hmi.flash_tool_app - INFO - ✓ 192.168.1.200 is reachable
+2026-07-01 23:04:54,477 - hmi.flash_tool_app - INFO - ✓ Board detected at 192.168.1.200
+2026-07-01 23:04:54,508 - hmi.flash_tool_app - INFO - Scan complete: 4 board(s) found
+2026-07-01 23:05:05,255 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:05:05,255 - hmi.flash_tool_app - INFO - CONNECTING TO BOARD
+2026-07-01 23:05:05,255 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:05:05,271 - hmi.flash_tool_app - INFO - Connecting to board at IP: 192.168.1.50
+2026-07-01 23:05:05,292 - hmi.flash_tool_app - INFO - Step 1: Pinging board...
+2026-07-01 23:05:05,292 - hmi.flash_tool_app - INFO - Pinging 192.168.1.50...
+2026-07-01 23:05:06,956 - hmi.flash_tool_app - WARNING - ✗ 192.168.1.50 is not reachable
+2026-07-01 23:05:06,971 - hmi.flash_tool_app - ERROR - ✗ Board at 192.168.1.50 is not reachable
+2026-07-01 23:07:44,521 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:07:44,521 - hmi.flash_tool_app - INFO - SCANNING FOR BOARDS
+2026-07-01 23:07:44,521 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:07:44,537 - hmi.flash_tool_app - INFO - Checking IP: 192.168.1.50
+2026-07-01 23:07:44,537 - hmi.flash_tool_app - INFO - Pinging 192.168.1.50...
+2026-07-01 23:07:45,963 - hmi.flash_tool_app - INFO - ✓ 192.168.1.50 is reachable
+2026-07-01 23:07:45,964 - hmi.flash_tool_app - INFO - ✓ Board detected at 192.168.1.50
+2026-07-01 23:07:45,966 - hmi.flash_tool_app - INFO - Checking IP: 192.168.1.100
+2026-07-01 23:07:45,967 - hmi.flash_tool_app - INFO - Pinging 192.168.1.100...
+2026-07-01 23:07:47,463 - hmi.flash_tool_app - INFO - ✓ 192.168.1.100 is reachable
+2026-07-01 23:07:47,463 - hmi.flash_tool_app - INFO - ✓ Board detected at 192.168.1.100
+2026-07-01 23:07:47,463 - hmi.flash_tool_app - INFO - Checking IP: 192.168.1.150
+2026-07-01 23:07:47,479 - hmi.flash_tool_app - INFO - Pinging 192.168.1.150...
+2026-07-01 23:07:48,963 - hmi.flash_tool_app - INFO - ✓ 192.168.1.150 is reachable
+2026-07-01 23:07:48,963 - hmi.flash_tool_app - INFO - ✓ Board detected at 192.168.1.150
+2026-07-01 23:07:48,963 - hmi.flash_tool_app - INFO - Checking IP: 192.168.1.200
+2026-07-01 23:07:48,979 - hmi.flash_tool_app - INFO - Pinging 192.168.1.200...
+2026-07-01 23:07:50,463 - hmi.flash_tool_app - INFO - ✓ 192.168.1.200 is reachable
+2026-07-01 23:07:50,463 - hmi.flash_tool_app - INFO - ✓ Board detected at 192.168.1.200
+2026-07-01 23:07:50,485 - hmi.flash_tool_app - INFO - Scan complete: 4 board(s) found
+2026-07-01 23:07:54,483 - hmi.flash_tool_app - DEBUG - Executing final destroy...
+2026-07-01 23:07:54,483 - core.flashing_engine - DEBUG - [CLEANING UP delink=True]
+2026-07-01 23:07:54,483 - hal.vector_vflash - DEBUG - Shutting down...
+2026-07-01 23:07:54,487 - hal.vector_vflash - DEBUG - System shutdown complete

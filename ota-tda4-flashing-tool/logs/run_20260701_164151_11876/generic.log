@@ -1,0 +1,4 @@
+[2026-07-01 16:41:51,880] - [__main__] - [INFO] - Flash Tool Application starting | Session ID: 92656f06-1629-456f-98de-ded412dfd189
+[2026-07-01 16:41:51,886] - [__main__] - [INFO] - Setting log level to user value: debug
+[2026-07-01 16:41:51,887] - [__main__] - [DEBUG] - Starting in CLI mode...
+[2026-07-01 16:41:52,049] - [__main__] - [INFO] - mode:tda4-scp not supported on Windows

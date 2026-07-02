@@ -1,0 +1,37 @@
+[2026-07-01 15:12:49,339] - [__main__] - [INFO] - Flash Tool Application starting | Session ID: 7b2d4424-875d-4569-a843-b4e21c1025ae
+[2026-07-01 15:12:49,355] - [__main__] - [DEBUG] - Defaulting to GUI...
+[2026-07-01 15:12:49,668] - [db.db_handler] - [DEBUG] - Table FlashHistory created successfully.
+[2026-07-01 15:12:49,814] - [hmi.flash_tool_app] - [DEBUG] - Default vFlash paths loaded from config_path.json
+[2026-07-01 15:12:49,823] - [hmi.flash_tool_app] - [INFO] - Application launched
+[2026-07-01 15:12:52,462] - [hmi.flash_tool_app] - [INFO] - Navigated to project_selection
+[2026-07-01 15:12:56,902] - [hmi.flash_tool_app] - [INFO] - Navigated to step_1
+[2026-07-01 15:13:08,777] - [hmi.flash_tool_app] - [INFO] - Navigated to step_2
+[2026-07-01 15:13:10,814] - [hmi.flash_tool_app] - [INFO] - Navigated to step_3
+[2026-07-01 15:13:12,166] - [hmi.flash_tool_app] - [INFO] - Navigated to step_4
+[2026-07-01 15:13:13,811] - [hmi.flash_tool_app] - [INFO] - Navigated to step_5
+[2026-07-01 15:13:15,432] - [hmi.flash_tool_app] - [INFO] - Processing started
+[2026-07-01 15:13:16,532] - [hmi.flash_tool_app] - [INFO] - Processing progress: 10%
+[2026-07-01 15:13:17,633] - [hmi.flash_tool_app] - [INFO] - Processing progress: 20%
+[2026-07-01 15:13:29,441] - [hmi.flash_tool_app] - [INFO] - Navigated to step_6
+[2026-07-01 15:13:32,937] - [hmi.flash_tool_app] - [INFO] - Navigated to step_5
+[2026-07-01 15:13:40,339] - [hmi.flash_tool_app] - [INFO] - Navigated to step_4
+[2026-07-01 15:13:41,638] - [hmi.flash_tool_app] - [INFO] - Navigated to step_3
+[2026-07-01 15:13:42,285] - [hmi.flash_tool_app] - [INFO] - Navigated to step_2
+[2026-07-01 15:13:42,822] - [hmi.flash_tool_app] - [INFO] - Navigated to step_1
+[2026-07-01 15:13:43,355] - [hmi.flash_tool_app] - [INFO] - Navigated to project_selection
+[2026-07-01 15:13:44,104] - [hmi.flash_tool_app] - [INFO] - Navigated to step_1
+[2026-07-01 15:13:45,125] - [hmi.flash_tool_app] - [INFO] - Saving setup configuration...
+[2026-07-01 15:13:45,140] - [hmi.flash_tool_app] - [INFO] -   autostart: Enabled
+[2026-07-01 15:13:45,140] - [hmi.flash_tool_app] - [INFO] -   debug: Enabled
+[2026-07-01 15:13:45,140] - [hmi.flash_tool_app] - [INFO] -   logging: Enabled
+[2026-07-01 15:13:45,140] - [hmi.flash_tool_app] - [INFO] -   notifications: Enabled
+[2026-07-01 15:13:45,140] - [hmi.flash_tool_app] - [INFO] - Setup configuration saved successfully
+[2026-07-01 15:13:47,370] - [hmi.flash_tool_app] - [INFO] - Navigated to step_2
+[2026-07-01 15:13:50,996] - [hmi.flash_tool_app] - [INFO] - Navigated to step_3
+[2026-07-01 15:13:58,225] - [hmi.flash_tool_app] - [INFO] - Navigated to step_4
+[2026-07-01 15:13:59,827] - [hmi.flash_tool_app] - [INFO] - Navigated to step_5
+[2026-07-01 15:14:03,043] - [db.db_handler] - [DEBUG] - Database connection closed successfully.
+[2026-07-01 15:14:03,043] - [hmi.flash_tool_app] - [DEBUG] - Executing final destroy...
+[2026-07-01 15:14:03,043] - [core.flashing_engine] - [DEBUG] - [CLEANING UP delink=True]
+[2026-07-01 15:14:03,058] - [hal.vector_vflash] - [DEBUG] - Shutting down...
+[2026-07-01 15:14:03,058] - [hal.vector_vflash] - [DEBUG] - System shutdown complete

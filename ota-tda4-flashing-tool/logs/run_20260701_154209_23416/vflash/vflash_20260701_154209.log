@@ -1,0 +1,54 @@
+2026-07-01 15:42:09,663 - hmi.flash_tool_app - DEBUG - Default vFlash paths loaded from config_path.json
+2026-07-01 15:42:09,668 - hmi.flash_tool_app - INFO - Application launched
+2026-07-01 15:42:13,823 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 15:42:15,479 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 15:42:22,460 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 15:42:22,469 - hmi.flash_tool_app - INFO - DELETE COMPLETE EMMC OPERATION
+2026-07-01 15:42:22,469 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 15:42:22,476 - hmi.flash_tool_app - INFO - Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+2026-07-01 15:42:22,476 - hmi.flash_tool_app - WARNING - This will erase all data on the EMMC device
+2026-07-01 15:42:24,449 - hmi.flash_tool_app - INFO - Starting Delete Complete EMMC...
+2026-07-01 15:42:24,449 - hmi.flash_tool_app - DEBUG - Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+2026-07-01 15:42:24,449 - hmi.flash_tool_app - WARNING - Running in simulation mode on Windows
+2026-07-01 15:42:24,449 - hmi.flash_tool_app - INFO - Simulating Delete Complete EMMC...
+2026-07-01 15:42:24,763 - hmi.flash_tool_app - INFO -   Initializing... (25%)
+2026-07-01 15:42:25,066 - hmi.flash_tool_app - INFO -   Processing... (50%)
+2026-07-01 15:42:25,368 - hmi.flash_tool_app - INFO -   Validating... (75%)
+2026-07-01 15:42:25,673 - hmi.flash_tool_app - INFO -   Finalizing... (100%)
+2026-07-01 15:42:25,673 - hmi.flash_tool_app - INFO - Delete Complete EMMC completed successfully (simulated)
+2026-07-01 15:42:27,339 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 15:42:27,339 - hmi.flash_tool_app - INFO - SET UNLOCK BOOT0 & BOOT1 OPERATION
+2026-07-01 15:42:27,339 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 15:42:27,339 - hmi.flash_tool_app - INFO - Command: ./qnx_emmc_ext_csd_aptiv -w 179 0x49
+2026-07-01 15:42:27,339 - hmi.flash_tool_app - INFO - Writing to EMMC EXT CSD register 179 with value 0x49
+2026-07-01 15:42:27,339 - hmi.flash_tool_app - INFO - This will unlock Boot0 and Boot1 partitions
+2026-07-01 15:42:29,529 - hmi.flash_tool_app - INFO - Starting Set Unlock Boot0 and Boot1...
+2026-07-01 15:42:29,544 - hmi.flash_tool_app - DEBUG - Command: echo 'Simulating unlock boot0 and boot1'
+2026-07-01 15:42:29,544 - hmi.flash_tool_app - WARNING - Running in simulation mode on Windows
+2026-07-01 15:42:29,544 - hmi.flash_tool_app - INFO - Simulating Set Unlock Boot0 and Boot1...
+2026-07-01 15:42:29,856 - hmi.flash_tool_app - INFO -   Initializing... (25%)
+2026-07-01 15:42:30,160 - hmi.flash_tool_app - INFO -   Processing... (50%)
+2026-07-01 15:42:30,463 - hmi.flash_tool_app - INFO -   Validating... (75%)
+2026-07-01 15:42:30,770 - hmi.flash_tool_app - INFO -   Finalizing... (100%)
+2026-07-01 15:42:30,770 - hmi.flash_tool_app - INFO - Set Unlock Boot0 and Boot1 completed successfully (simulated)
+2026-07-01 15:42:30,770 - hmi.flash_tool_app - INFO - Boot0 and Boot1 unlocked successfully
+2026-07-01 15:42:35,062 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 15:42:35,062 - hmi.flash_tool_app - INFO - SET BOOT CONDITIONS OPERATION
+2026-07-01 15:42:35,062 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 15:42:35,062 - hmi.flash_tool_app - INFO - Configuring boot conditions
+2026-07-01 15:42:40,109 - hmi.flash_tool_app - WARNING - Operation cancelled by user
+2026-07-01 15:42:43,512 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 15:42:43,512 - hmi.flash_tool_app - INFO - FILE TRANSFER OPERATION
+2026-07-01 15:42:43,528 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 15:42:45,676 - hmi.flash_tool_app - WARNING - File transfer cancelled by user
+2026-07-01 15:42:47,152 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 15:42:47,168 - hmi.flash_tool_app - INFO - DD OPERATION
+2026-07-01 15:42:47,168 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 15:42:47,168 - hmi.flash_tool_app - INFO - Default DD command: dd if=/dev/zero of=/dev/emmc bs=1M status=progress
+2026-07-01 15:42:50,054 - hmi.flash_tool_app - WARNING - Operation cancelled by user
+2026-07-01 15:42:51,607 - hmi.flash_tool_app - INFO - Navigated to step_2
+2026-07-01 15:42:53,378 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 16:04:52,230 - hmi.flash_tool_app - DEBUG - Executing final destroy...
+2026-07-01 16:04:52,230 - core.flashing_engine - DEBUG - [CLEANING UP delink=True]
+2026-07-01 16:04:52,230 - hal.vector_vflash - DEBUG - Shutting down...
+2026-07-01 16:04:52,245 - hal.vector_vflash - DEBUG - System shutdown complete

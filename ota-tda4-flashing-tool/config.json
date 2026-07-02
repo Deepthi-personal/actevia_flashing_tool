@@ -8,7 +8,7 @@
         "vflash_path": "C:\\Actevia\\Flashing\\Arun\\ADAS1_App_C480RC2.vflashpack"
     },
     "uds_doip": {
-        "bin_file": "C:\\Actevia\\Flashing\\ActFlashTool\\Cursor_Integration\\integrated_phase123\\firmware.bin"
+        "bin_file": "C:/Users/ma65vr/Desktop/aptiv_flashing_tool-main/flashtooldb.db"
     },
     "tda4_scp": {
         "tda4_mock": true,

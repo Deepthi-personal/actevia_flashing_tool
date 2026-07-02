@@ -1,0 +1,10 @@
+[2026-07-01 22:58:41,814] - [__main__] - [INFO] - Flash Tool Application starting | Session ID: f88f9b56-bedf-47c9-ab41-82a705824e84
+[2026-07-01 22:58:41,816] - [__main__] - [DEBUG] - Defaulting to GUI...
+[2026-07-01 22:58:42,111] - [db.db_handler] - [DEBUG] - Table FlashHistory created successfully.
+[2026-07-01 22:58:42,243] - [hmi.flash_tool_app] - [DEBUG] - Default vFlash paths loaded from config_path.json
+[2026-07-01 22:58:42,245] - [hmi.flash_tool_app] - [INFO] - Application launched
+[2026-07-01 22:58:50,271] - [db.db_handler] - [DEBUG] - Database connection closed successfully.
+[2026-07-01 22:58:50,271] - [hmi.flash_tool_app] - [DEBUG] - Executing final destroy...
+[2026-07-01 22:58:50,271] - [core.flashing_engine] - [DEBUG] - [CLEANING UP delink=True]
+[2026-07-01 22:58:50,291] - [hal.vector_vflash] - [DEBUG] - Shutting down...
+[2026-07-01 22:58:50,295] - [hal.vector_vflash] - [DEBUG] - System shutdown complete

@@ -1,0 +1,504 @@
+[2026-07-02 00:30:32,331] - [__main__] - [INFO] - Flash Tool Application starting | Session ID: 67c9f283-904a-40d5-8b40-a69440593c41
+[2026-07-02 00:30:32,331] - [__main__] - [DEBUG] - Defaulting to GUI...
+[2026-07-02 00:30:32,710] - [db.db_handler] - [DEBUG] - Table FlashHistory created successfully.
+[2026-07-02 00:30:32,859] - [hmi.flash_tool_app] - [DEBUG] - Default vFlash paths loaded from config_path.json
+[2026-07-02 00:30:32,864] - [hmi.flash_tool_app] - [INFO] - Application launched
+[2026-07-02 00:30:39,528] - [hmi.flash_tool_app] - [INFO] - Navigated to project_selection
+[2026-07-02 00:30:40,867] - [hmi.flash_tool_app] - [INFO] - Navigated to connect_board
+[2026-07-02 00:30:41,983] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:30:41,983] - [hmi.flash_tool_app] - [INFO] - CONNECTING TO BOARD (SIMULATED)
+[2026-07-02 00:30:41,983] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:30:41,983] - [hmi.flash_tool_app] - [INFO] - Connecting to board at IP: 192.168.1.50 (SIMULATED)
+[2026-07-02 00:30:42,519] - [hmi.flash_tool_app] - [INFO] - ✓ Ping to board successful (SIMULATED)
+[2026-07-02 00:30:42,519] - [hmi.flash_tool_app] - [INFO] - ✓ SSH connection established (SIMULATED)
+[2026-07-02 00:30:42,528] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:30:42,529] - [hmi.flash_tool_app] - [INFO] - ✓ SUCCESSFULLY CONNECTED TO BOARD AT 192.168.1.50 (SIMULATED)
+[2026-07-02 00:30:42,531] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:30:43,786] - [hmi.flash_tool_app] - [INFO] - Auto-navigating to Step 1...
+[2026-07-02 00:30:43,895] - [hmi.flash_tool_app] - [INFO] - Navigated to step_1
+[2026-07-02 00:30:44,403] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:30:44,408] - [hmi.flash_tool_app] - [INFO] - AUTO-EXECUTING STEP 1 OPERATIONS
+[2026-07-02 00:30:44,408] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:30:44,416] - [hmi.flash_tool_app] - [INFO] - ▶ Executing: Delete Complete EMMC
+[2026-07-02 00:30:44,417] - [hmi.flash_tool_app] - [INFO] -    Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+[2026-07-02 00:30:44,418] - [hmi.flash_tool_app] - [INFO] - Erasing all data on the EMMC device...
+[2026-07-02 00:30:44,419] - [hmi.flash_tool_app] - [INFO] - Starting Delete Complete EMMC...
+[2026-07-02 00:30:44,420] - [hmi.flash_tool_app] - [DEBUG] - Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+[2026-07-02 00:30:44,422] - [hmi.flash_tool_app] - [WARNING] - Running in simulation mode on Windows
+[2026-07-02 00:30:44,423] - [hmi.flash_tool_app] - [INFO] - Simulating Delete Complete EMMC...
+[2026-07-02 00:30:44,723] - [hmi.flash_tool_app] - [INFO] -   Initializing... (25%)
+[2026-07-02 00:30:45,027] - [hmi.flash_tool_app] - [INFO] -   Processing... (50%)
+[2026-07-02 00:30:45,330] - [hmi.flash_tool_app] - [INFO] -   Validating... (75%)
+[2026-07-02 00:30:45,636] - [hmi.flash_tool_app] - [INFO] -   Finalizing... (100%)
+[2026-07-02 00:30:45,636] - [hmi.flash_tool_app] - [INFO] -   Writing zeros to EMMC...
+[2026-07-02 00:30:46,140] - [hmi.flash_tool_app] - [INFO] -   EMMC erase complete
+[2026-07-02 00:30:46,140] - [hmi.flash_tool_app] - [INFO] - Delete Complete EMMC completed successfully (simulated)
+[2026-07-02 00:30:46,147] - [hmi.flash_tool_app] - [INFO] - ✓ Delete Complete EMMC operation completed successfully
+[2026-07-02 00:30:46,147] - [hmi.flash_tool_app] - [INFO] - ✓ Delete Complete EMMC completed successfully
+[2026-07-02 00:30:46,662] - [hmi.flash_tool_app] - [INFO] - ▶ Executing: Set Unlock Boot0 & Boot1
+[2026-07-02 00:30:46,662] - [hmi.flash_tool_app] - [INFO] -    Command: ./qnx_emmc_ext_csd_aptiv -w 179 0x49
+[2026-07-02 00:30:46,662] - [hmi.flash_tool_app] - [INFO] - Writing to EMMC EXT CSD register 179 with value 0x49
+[2026-07-02 00:30:46,662] - [hmi.flash_tool_app] - [INFO] - Unlocking Boot0 and Boot1 partitions...
+[2026-07-02 00:30:46,662] - [hmi.flash_tool_app] - [INFO] - Preparing to unlock Boot0 and Boot1 partitions
+[2026-07-02 00:30:46,662] - [hmi.flash_tool_app] - [INFO] - Command: ./qnx_emmc_ext_csd_aptiv -w 179 0x49
+[2026-07-02 00:30:46,678] - [hmi.flash_tool_app] - [INFO] - Starting Set Unlock Boot0 and Boot1...
+[2026-07-02 00:30:46,678] - [hmi.flash_tool_app] - [DEBUG] - Command: ./qnx_emmc_ext_csd_aptiv -w 179 0x49
+[2026-07-02 00:30:46,678] - [hmi.flash_tool_app] - [WARNING] - Running in simulation mode on Windows
+[2026-07-02 00:30:46,678] - [hmi.flash_tool_app] - [INFO] - Simulating Set Unlock Boot0 and Boot1...
+[2026-07-02 00:30:46,981] - [hmi.flash_tool_app] - [INFO] -   Initializing... (25%)
+[2026-07-02 00:30:47,284] - [hmi.flash_tool_app] - [INFO] -   Processing... (50%)
+[2026-07-02 00:30:47,589] - [hmi.flash_tool_app] - [INFO] -   Validating... (75%)
+[2026-07-02 00:30:47,892] - [hmi.flash_tool_app] - [INFO] -   Finalizing... (100%)
+[2026-07-02 00:30:47,892] - [hmi.flash_tool_app] - [INFO] -   Writing to EMMC EXT CSD register 179 with 0x49
+[2026-07-02 00:30:48,401] - [hmi.flash_tool_app] - [INFO] -   Boot0 and Boot1 unlocked
+[2026-07-02 00:30:48,401] - [hmi.flash_tool_app] - [INFO] - Set Unlock Boot0 and Boot1 completed successfully (simulated)
+[2026-07-02 00:30:48,401] - [hmi.flash_tool_app] - [INFO] - ✓ Boot0 and Boot1 unlocked successfully
+[2026-07-02 00:30:48,401] - [hmi.flash_tool_app] - [INFO] - ✓ Set Unlock Boot0 & Boot1 completed successfully
+[2026-07-02 00:30:48,923] - [hmi.flash_tool_app] - [INFO] - ▶ Executing: Set Boot Conditions
+[2026-07-02 00:30:48,923] - [hmi.flash_tool_app] - [INFO] -    Command: ./qnx_emmc_ext_csd_aptiv -w 177 0x55
+[2026-07-02 00:30:48,923] - [hmi.flash_tool_app] - [INFO] - Writing to EMMC EXT CSD register 177 with value 0x55
+[2026-07-02 00:30:48,923] - [hmi.flash_tool_app] - [INFO] - Configuring boot conditions...
+[2026-07-02 00:30:48,923] - [hmi.flash_tool_app] - [INFO] -   - Boot mode configuration
+[2026-07-02 00:30:48,923] - [hmi.flash_tool_app] - [INFO] -   - Boot partition selection
+[2026-07-02 00:30:48,923] - [hmi.flash_tool_app] - [INFO] -   - Boot bus conditions
+[2026-07-02 00:30:48,923] - [hmi.flash_tool_app] - [INFO] - Preparing to set boot conditions
+[2026-07-02 00:30:48,938] - [hmi.flash_tool_app] - [INFO] - Command: ./qnx_emmc_ext_csd_aptiv -w 177 0x55
+[2026-07-02 00:30:48,938] - [hmi.flash_tool_app] - [INFO] - Starting Set Boot Conditions...
+[2026-07-02 00:30:48,938] - [hmi.flash_tool_app] - [DEBUG] - Command: ./qnx_emmc_ext_csd_aptiv -w 177 0x55
+[2026-07-02 00:30:48,938] - [hmi.flash_tool_app] - [WARNING] - Running in simulation mode on Windows
+[2026-07-02 00:30:48,938] - [hmi.flash_tool_app] - [INFO] - Simulating Set Boot Conditions...
+[2026-07-02 00:30:49,243] - [hmi.flash_tool_app] - [INFO] -   Initializing... (25%)
+[2026-07-02 00:30:49,549] - [hmi.flash_tool_app] - [INFO] -   Processing... (50%)
+[2026-07-02 00:30:49,852] - [hmi.flash_tool_app] - [INFO] -   Validating... (75%)
+[2026-07-02 00:30:50,157] - [hmi.flash_tool_app] - [INFO] -   Finalizing... (100%)
+[2026-07-02 00:30:50,157] - [hmi.flash_tool_app] - [INFO] -   Writing to EMMC EXT CSD register 177 with 0x55
+[2026-07-02 00:30:50,664] - [hmi.flash_tool_app] - [INFO] -   Boot conditions configured
+[2026-07-02 00:30:50,672] - [hmi.flash_tool_app] - [INFO] - Set Boot Conditions completed successfully (simulated)
+[2026-07-02 00:30:50,672] - [hmi.flash_tool_app] - [INFO] - ✓ Boot conditions configured successfully
+[2026-07-02 00:30:50,672] - [hmi.flash_tool_app] - [INFO] - Register 177 written with value 0x55
+[2026-07-02 00:30:50,677] - [hmi.flash_tool_app] - [INFO] - ✓ Set Boot Conditions completed successfully
+[2026-07-02 00:30:51,186] - [hmi.flash_tool_app] - [INFO] - ▶ Executing: File Transfer
+[2026-07-02 00:30:51,186] - [hmi.flash_tool_app] - [INFO] -    Command: scp -o StrictHostKeyChecking=no file root@board:/tmp/
+[2026-07-02 00:30:51,186] - [hmi.flash_tool_app] - [INFO] - Board IP: 192.168.1.50
+[2026-07-02 00:30:51,186] - [hmi.flash_tool_app] - [INFO] - Selecting file to transfer...
+[2026-07-02 00:30:55,559] - [hmi.flash_tool_app] - [INFO] - Selected file: C:/Users/ma65vr/Downloads/bb-imager-gui_1.0.12_x64_en-US.msi
+[2026-07-02 00:30:55,559] - [hmi.flash_tool_app] - [INFO] - File size: 11.80 MB
+[2026-07-02 00:30:55,559] - [hmi.flash_tool_app] - [INFO] - Transferring bb-imager-gui_1.0.12_x64_en-US.msi to root@192.168.1.50:/tmp/...
+[2026-07-02 00:30:55,559] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:30:55,559] - [hmi.flash_tool_app] - [INFO] - FILE TRANSFER VIA SCP
+[2026-07-02 00:30:55,559] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:30:55,559] - [hmi.flash_tool_app] - [INFO] - File: bb-imager-gui_1.0.12_x64_en-US.msi (11.80 MB)
+[2026-07-02 00:30:55,559] - [hmi.flash_tool_app] - [INFO] - Destination: root@192.168.1.50:/tmp/
+[2026-07-02 00:30:55,559] - [hmi.flash_tool_app] - [INFO] - Simulating file transfer on Windows
+[2026-07-02 00:30:55,671] - [hmi.flash_tool_app] - [INFO] -   Progress: 0%
+[2026-07-02 00:30:55,773] - [hmi.flash_tool_app] - [INFO] -   Progress: 5%
+[2026-07-02 00:30:55,877] - [hmi.flash_tool_app] - [INFO] -   Progress: 10%
+[2026-07-02 00:30:55,984] - [hmi.flash_tool_app] - [INFO] -   Progress: 15%
+[2026-07-02 00:30:56,087] - [hmi.flash_tool_app] - [INFO] -   Progress: 20%
+[2026-07-02 00:30:56,192] - [hmi.flash_tool_app] - [INFO] -   Progress: 25%
+[2026-07-02 00:30:56,297] - [hmi.flash_tool_app] - [INFO] -   Progress: 30%
+[2026-07-02 00:30:56,403] - [hmi.flash_tool_app] - [INFO] -   Progress: 35%
+[2026-07-02 00:30:56,505] - [hmi.flash_tool_app] - [INFO] -   Progress: 40%
+[2026-07-02 00:30:56,610] - [hmi.flash_tool_app] - [INFO] -   Progress: 45%
+[2026-07-02 00:30:56,715] - [hmi.flash_tool_app] - [INFO] -   Progress: 50%
+[2026-07-02 00:30:56,821] - [hmi.flash_tool_app] - [INFO] -   Progress: 55%
+[2026-07-02 00:30:56,924] - [hmi.flash_tool_app] - [INFO] -   Progress: 60%
+[2026-07-02 00:30:57,027] - [hmi.flash_tool_app] - [INFO] -   Progress: 65%
+[2026-07-02 00:30:57,135] - [hmi.flash_tool_app] - [INFO] -   Progress: 70%
+[2026-07-02 00:30:57,238] - [hmi.flash_tool_app] - [INFO] -   Progress: 75%
+[2026-07-02 00:30:57,341] - [hmi.flash_tool_app] - [INFO] -   Progress: 80%
+[2026-07-02 00:30:57,446] - [hmi.flash_tool_app] - [INFO] -   Progress: 85%
+[2026-07-02 00:30:57,553] - [hmi.flash_tool_app] - [INFO] -   Progress: 90%
+[2026-07-02 00:30:57,656] - [hmi.flash_tool_app] - [INFO] -   Progress: 95%
+[2026-07-02 00:30:57,759] - [hmi.flash_tool_app] - [INFO] -   Progress: 100%
+[2026-07-02 00:30:57,759] - [hmi.flash_tool_app] - [INFO] - ✓ File 'bb-imager-gui_1.0.12_x64_en-US.msi' transferred successfully (simulated)!
+[2026-07-02 00:30:57,759] - [hmi.flash_tool_app] - [INFO] - ✓ File 'bb-imager-gui_1.0.12_x64_en-US.msi' transferred successfully!
+[2026-07-02 00:30:57,770] - [hmi.flash_tool_app] - [INFO] -   Destination: root@192.168.1.50:/tmp/bb-imager-gui_1.0.12_x64_en-US.msi
+[2026-07-02 00:30:57,771] - [hmi.flash_tool_app] - [INFO] -   File size: 11.80 MB
+[2026-07-02 00:30:57,773] - [hmi.flash_tool_app] - [INFO] - ✓ File Transfer completed successfully
+[2026-07-02 00:30:58,280] - [hmi.flash_tool_app] - [INFO] - ▶ Executing: DD Operation
+[2026-07-02 00:30:58,280] - [hmi.flash_tool_app] - [INFO] -    Command: dd if=/dev/zero of=/dev/emmc bs=1M status=progress
+[2026-07-02 00:30:58,289] - [hmi.flash_tool_app] - [INFO] - Performing DD operation...
+[2026-07-02 00:30:58,289] - [hmi.flash_tool_app] - [INFO] - DD Command: dd if=/dev/zero of=/dev/emmc bs=1M status=progress
+[2026-07-02 00:30:58,289] - [hmi.flash_tool_app] - [INFO] - Starting DD Operation...
+[2026-07-02 00:30:58,296] - [hmi.flash_tool_app] - [DEBUG] - Command: dd if=/dev/zero of=/dev/emmc bs=1M status=progress
+[2026-07-02 00:30:58,296] - [hmi.flash_tool_app] - [WARNING] - Running in simulation mode on Windows
+[2026-07-02 00:30:58,296] - [hmi.flash_tool_app] - [INFO] - Simulating DD Operation...
+[2026-07-02 00:30:58,600] - [hmi.flash_tool_app] - [INFO] -   Initializing... (25%)
+[2026-07-02 00:30:58,903] - [hmi.flash_tool_app] - [INFO] -   Processing... (50%)
+[2026-07-02 00:30:59,206] - [hmi.flash_tool_app] - [INFO] -   Validating... (75%)
+[2026-07-02 00:30:59,511] - [hmi.flash_tool_app] - [INFO] -   Finalizing... (100%)
+[2026-07-02 00:30:59,511] - [hmi.flash_tool_app] - [INFO] -   Performing DD operation...
+[2026-07-02 00:31:00,020] - [hmi.flash_tool_app] - [INFO] -   DD operation complete
+[2026-07-02 00:31:00,020] - [hmi.flash_tool_app] - [INFO] - DD Operation completed successfully (simulated)
+[2026-07-02 00:31:00,020] - [hmi.flash_tool_app] - [INFO] - ✓ DD operation completed successfully
+[2026-07-02 00:31:00,020] - [hmi.flash_tool_app] - [INFO] - ✓ DD Operation completed successfully
+[2026-07-02 00:31:00,536] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:00,536] - [hmi.flash_tool_app] - [INFO] - ALL STEP 1 OPERATIONS COMPLETED!
+[2026-07-02 00:31:00,536] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:01,606] - [hmi.flash_tool_app] - [INFO] - Navigated to step_2
+[2026-07-02 00:31:03,315] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:03,315] - [hmi.flash_tool_app] - [INFO] - FILE TRANSFER2 OPERATION
+[2026-07-02 00:31:03,315] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:03,315] - [hmi.flash_tool_app] - [INFO] - Board IP: 192.168.1.50
+[2026-07-02 00:31:03,315] - [hmi.flash_tool_app] - [INFO] - Selecting file to transfer...
+[2026-07-02 00:31:06,331] - [hmi.flash_tool_app] - [INFO] - Selected file: C:/Users/ma65vr/Downloads/bb-imager-gui_1.0.12_x64_en-US.msi
+[2026-07-02 00:31:06,331] - [hmi.flash_tool_app] - [INFO] - File size: 11.80 MB
+[2026-07-02 00:31:06,331] - [hmi.flash_tool_app] - [INFO] - Transferring bb-imager-gui_1.0.12_x64_en-US.msi to root@192.168.1.50:/tmp/...
+[2026-07-02 00:31:06,331] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:06,331] - [hmi.flash_tool_app] - [INFO] - FILE TRANSFER VIA SCP
+[2026-07-02 00:31:06,331] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:06,331] - [hmi.flash_tool_app] - [INFO] - File: bb-imager-gui_1.0.12_x64_en-US.msi (11.80 MB)
+[2026-07-02 00:31:06,331] - [hmi.flash_tool_app] - [INFO] - Destination: root@192.168.1.50:/tmp/
+[2026-07-02 00:31:06,331] - [hmi.flash_tool_app] - [INFO] - Simulating file transfer on Windows
+[2026-07-02 00:31:06,442] - [hmi.flash_tool_app] - [INFO] -   Progress: 0%
+[2026-07-02 00:31:06,545] - [hmi.flash_tool_app] - [INFO] -   Progress: 5%
+[2026-07-02 00:31:06,649] - [hmi.flash_tool_app] - [INFO] -   Progress: 10%
+[2026-07-02 00:31:06,753] - [hmi.flash_tool_app] - [INFO] -   Progress: 15%
+[2026-07-02 00:31:06,858] - [hmi.flash_tool_app] - [INFO] -   Progress: 20%
+[2026-07-02 00:31:06,963] - [hmi.flash_tool_app] - [INFO] -   Progress: 25%
+[2026-07-02 00:31:07,068] - [hmi.flash_tool_app] - [INFO] -   Progress: 30%
+[2026-07-02 00:31:07,174] - [hmi.flash_tool_app] - [INFO] -   Progress: 35%
+[2026-07-02 00:31:07,277] - [hmi.flash_tool_app] - [INFO] -   Progress: 40%
+[2026-07-02 00:31:07,380] - [hmi.flash_tool_app] - [INFO] -   Progress: 45%
+[2026-07-02 00:31:07,483] - [hmi.flash_tool_app] - [INFO] -   Progress: 50%
+[2026-07-02 00:31:07,591] - [hmi.flash_tool_app] - [INFO] -   Progress: 55%
+[2026-07-02 00:31:07,693] - [hmi.flash_tool_app] - [INFO] -   Progress: 60%
+[2026-07-02 00:31:07,796] - [hmi.flash_tool_app] - [INFO] -   Progress: 65%
+[2026-07-02 00:31:07,900] - [hmi.flash_tool_app] - [INFO] -   Progress: 70%
+[2026-07-02 00:31:08,010] - [hmi.flash_tool_app] - [INFO] -   Progress: 75%
+[2026-07-02 00:31:08,113] - [hmi.flash_tool_app] - [INFO] -   Progress: 80%
+[2026-07-02 00:31:08,218] - [hmi.flash_tool_app] - [INFO] -   Progress: 85%
+[2026-07-02 00:31:08,325] - [hmi.flash_tool_app] - [INFO] -   Progress: 90%
+[2026-07-02 00:31:08,429] - [hmi.flash_tool_app] - [INFO] -   Progress: 95%
+[2026-07-02 00:31:08,533] - [hmi.flash_tool_app] - [INFO] -   Progress: 100%
+[2026-07-02 00:31:08,541] - [hmi.flash_tool_app] - [INFO] - ✓ File 'bb-imager-gui_1.0.12_x64_en-US.msi' transferred successfully (simulated)!
+[2026-07-02 00:31:08,541] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:08,541] - [hmi.flash_tool_app] - [INFO] - FILE TRANSFER2 COMPLETE
+[2026-07-02 00:31:08,541] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:08,541] - [hmi.flash_tool_app] - [INFO] - ✓ File 'bb-imager-gui_1.0.12_x64_en-US.msi' transferred successfully!
+[2026-07-02 00:31:08,541] - [hmi.flash_tool_app] - [INFO] -   Source: C:/Users/ma65vr/Downloads/bb-imager-gui_1.0.12_x64_en-US.msi
+[2026-07-02 00:31:08,541] - [hmi.flash_tool_app] - [INFO] -   Destination: root@192.168.1.50:/tmp/bb-imager-gui_1.0.12_x64_en-US.msi
+[2026-07-02 00:31:08,541] - [hmi.flash_tool_app] - [INFO] -   File size: 11.80 MB
+[2026-07-02 00:31:11,829] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:11,829] - [hmi.flash_tool_app] - [INFO] - DD EMMC0 OPERATION
+[2026-07-02 00:31:11,829] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:11,846] - [hmi.flash_tool_app] - [INFO] - Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+[2026-07-02 00:31:11,846] - [hmi.flash_tool_app] - [WARNING] - This will erase all data on /dev/emmc0 device
+[2026-07-02 00:31:11,846] - [hmi.flash_tool_app] - [INFO] - Performing DD operation on /dev/emmc0...
+[2026-07-02 00:31:11,846] - [hmi.flash_tool_app] - [INFO] - DD Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+[2026-07-02 00:31:11,846] - [hmi.flash_tool_app] - [INFO] - Starting DD Operation...
+[2026-07-02 00:31:11,846] - [hmi.flash_tool_app] - [DEBUG] - Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+[2026-07-02 00:31:11,846] - [hmi.flash_tool_app] - [WARNING] - Running in simulation mode on Windows
+[2026-07-02 00:31:11,846] - [hmi.flash_tool_app] - [INFO] - Simulating DD Operation...
+[2026-07-02 00:31:12,160] - [hmi.flash_tool_app] - [INFO] -   Initializing... (25%)
+[2026-07-02 00:31:12,465] - [hmi.flash_tool_app] - [INFO] -   Processing... (50%)
+[2026-07-02 00:31:12,773] - [hmi.flash_tool_app] - [INFO] -   Validating... (75%)
+[2026-07-02 00:31:13,077] - [hmi.flash_tool_app] - [INFO] -   Finalizing... (100%)
+[2026-07-02 00:31:13,077] - [hmi.flash_tool_app] - [INFO] -   Performing DD operation...
+[2026-07-02 00:31:13,583] - [hmi.flash_tool_app] - [INFO] -   DD operation complete
+[2026-07-02 00:31:13,583] - [hmi.flash_tool_app] - [INFO] - DD Operation completed successfully (simulated)
+[2026-07-02 00:31:13,583] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:13,583] - [hmi.flash_tool_app] - [INFO] - DD EMMC0 OPERATION COMPLETE
+[2026-07-02 00:31:13,592] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:13,598] - [hmi.flash_tool_app] - [INFO] - ✓ DD operation on /dev/emmc0 completed successfully
+[2026-07-02 00:31:13,598] - [hmi.flash_tool_app] - [INFO] -   Input: /dev/zero
+[2026-07-02 00:31:13,598] - [hmi.flash_tool_app] - [INFO] -   Output: /dev/emmc0
+[2026-07-02 00:31:13,598] - [hmi.flash_tool_app] - [INFO] -   Block size: 1M
+[2026-07-02 00:31:15,486] - [hmi.flash_tool_app] - [INFO] - Navigated to step_3
+[2026-07-02 00:31:18,807] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:18,807] - [hmi.flash_tool_app] - [INFO] - QNX READ IN TDA4 - STEP 3.1
+[2026-07-02 00:31:18,822] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:18,822] - [hmi.flash_tool_app] - [INFO] - Board IP: 192.168.1.50
+[2026-07-02 00:31:18,822] - [hmi.flash_tool_app] - [INFO] - Command: ./qnx_emmc_ext_csd_aptiv -r 179
+[2026-07-02 00:31:18,822] - [hmi.flash_tool_app] - [INFO] - Reading EMMC EXT CSD register 179...
+[2026-07-02 00:31:18,822] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:18,822] - [hmi.flash_tool_app] - [INFO] - QNX READ IN TDA4 - STEP 3.1
+[2026-07-02 00:31:18,822] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:18,822] - [hmi.flash_tool_app] - [INFO] - Reading EMMC EXT CSD register 179...
+[2026-07-02 00:31:18,822] - [hmi.flash_tool_app] - [INFO] - Simulating QNX read on Windows
+[2026-07-02 00:31:19,337] - [hmi.flash_tool_app] - [INFO] -   Register 179 value: 0x49
+[2026-07-02 00:31:19,337] - [hmi.flash_tool_app] - [INFO] - ✓ QNX read completed (simulated)
+[2026-07-02 00:31:19,337] - [hmi.flash_tool_app] - [INFO] - ✓ QNX Read in TDA4 completed successfully!
+[2026-07-02 00:31:29,385] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:29,401] - [hmi.flash_tool_app] - [INFO] - SET UNLOCK BOOT0 & BOOT1 - STEP 3.2
+[2026-07-02 00:31:29,401] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:29,401] - [hmi.flash_tool_app] - [INFO] - Board IP: 192.168.1.50
+[2026-07-02 00:31:29,401] - [hmi.flash_tool_app] - [INFO] - Command: ./qnx_emmc_ext_csd_aptiv -w 179 0x49
+[2026-07-02 00:31:29,401] - [hmi.flash_tool_app] - [INFO] - Writing to EMMC EXT CSD register 179 with value 0x49
+[2026-07-02 00:31:29,416] - [hmi.flash_tool_app] - [INFO] - Unlocking Boot0 and Boot1 partitions...
+[2026-07-02 00:31:31,323] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:31,323] - [hmi.flash_tool_app] - [INFO] - SET UNLOCK BOOT0 AND BOOT1 - STEP 3.2
+[2026-07-02 00:31:31,323] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:31,323] - [hmi.flash_tool_app] - [INFO] - Writing to register 179 with 0x49
+[2026-07-02 00:31:31,323] - [hmi.flash_tool_app] - [INFO] - Simulating unlock boot on Windows
+[2026-07-02 00:31:31,833] - [hmi.flash_tool_app] - [INFO] - ✓ Boot0 and Boot1 unlocked (simulated)
+[2026-07-02 00:31:31,833] - [hmi.flash_tool_app] - [INFO] - ✓ Boot0 and Boot1 unlocked successfully!
+[2026-07-02 00:31:31,833] - [hmi.flash_tool_app] - [INFO] -   Register 179 written with value 0x49
+[2026-07-02 00:31:35,838] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:35,838] - [hmi.flash_tool_app] - [INFO] - FILE TRANSFER3 - STEP 3.3
+[2026-07-02 00:31:35,838] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:35,838] - [hmi.flash_tool_app] - [INFO] - Board IP: 192.168.1.50
+[2026-07-02 00:31:35,838] - [hmi.flash_tool_app] - [INFO] - Selecting file to transfer (File Transfer3)...
+[2026-07-02 00:31:38,752] - [hmi.flash_tool_app] - [INFO] - Selected file: C:/Users/ma65vr/Downloads/bb-imager-gui_1.0.12_x64_en-US.msi
+[2026-07-02 00:31:38,752] - [hmi.flash_tool_app] - [INFO] - File size: 11.80 MB
+[2026-07-02 00:31:38,752] - [hmi.flash_tool_app] - [INFO] - Command: scp bb-imager-gui_1.0.12_x64_en-US.msi root@192.168.1.50:/tmp/
+[2026-07-02 00:31:38,752] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:38,752] - [hmi.flash_tool_app] - [INFO] - FILE TRANSFER VIA SCP
+[2026-07-02 00:31:38,752] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:38,752] - [hmi.flash_tool_app] - [INFO] - File: bb-imager-gui_1.0.12_x64_en-US.msi (11.80 MB)
+[2026-07-02 00:31:38,752] - [hmi.flash_tool_app] - [INFO] - Destination: root@192.168.1.50:/tmp/
+[2026-07-02 00:31:38,752] - [hmi.flash_tool_app] - [INFO] - Simulating file transfer on Windows
+[2026-07-02 00:31:38,862] - [hmi.flash_tool_app] - [INFO] -   Progress: 0%
+[2026-07-02 00:31:38,967] - [hmi.flash_tool_app] - [INFO] -   Progress: 5%
+[2026-07-02 00:31:39,069] - [hmi.flash_tool_app] - [INFO] -   Progress: 10%
+[2026-07-02 00:31:39,174] - [hmi.flash_tool_app] - [INFO] -   Progress: 15%
+[2026-07-02 00:31:39,283] - [hmi.flash_tool_app] - [INFO] -   Progress: 20%
+[2026-07-02 00:31:39,384] - [hmi.flash_tool_app] - [INFO] -   Progress: 25%
+[2026-07-02 00:31:39,489] - [hmi.flash_tool_app] - [INFO] -   Progress: 30%
+[2026-07-02 00:31:39,594] - [hmi.flash_tool_app] - [INFO] -   Progress: 35%
+[2026-07-02 00:31:39,701] - [hmi.flash_tool_app] - [INFO] -   Progress: 40%
+[2026-07-02 00:31:39,805] - [hmi.flash_tool_app] - [INFO] -   Progress: 45%
+[2026-07-02 00:31:39,909] - [hmi.flash_tool_app] - [INFO] -   Progress: 50%
+[2026-07-02 00:31:40,018] - [hmi.flash_tool_app] - [INFO] -   Progress: 55%
+[2026-07-02 00:31:40,119] - [hmi.flash_tool_app] - [INFO] -   Progress: 60%
+[2026-07-02 00:31:40,225] - [hmi.flash_tool_app] - [INFO] -   Progress: 65%
+[2026-07-02 00:31:40,333] - [hmi.flash_tool_app] - [INFO] -   Progress: 70%
+[2026-07-02 00:31:40,435] - [hmi.flash_tool_app] - [INFO] -   Progress: 75%
+[2026-07-02 00:31:40,538] - [hmi.flash_tool_app] - [INFO] -   Progress: 80%
+[2026-07-02 00:31:40,641] - [hmi.flash_tool_app] - [INFO] -   Progress: 85%
+[2026-07-02 00:31:40,750] - [hmi.flash_tool_app] - [INFO] -   Progress: 90%
+[2026-07-02 00:31:40,852] - [hmi.flash_tool_app] - [INFO] -   Progress: 95%
+[2026-07-02 00:31:40,958] - [hmi.flash_tool_app] - [INFO] -   Progress: 100%
+[2026-07-02 00:31:40,958] - [hmi.flash_tool_app] - [INFO] - ✓ File 'bb-imager-gui_1.0.12_x64_en-US.msi' transferred successfully (simulated)!
+[2026-07-02 00:31:40,966] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:40,966] - [hmi.flash_tool_app] - [INFO] - FILE TRANSFER3 COMPLETE
+[2026-07-02 00:31:40,966] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:40,966] - [hmi.flash_tool_app] - [INFO] - ✓ File 'bb-imager-gui_1.0.12_x64_en-US.msi' transferred successfully!
+[2026-07-02 00:31:40,966] - [hmi.flash_tool_app] - [INFO] -   Source: C:/Users/ma65vr/Downloads/bb-imager-gui_1.0.12_x64_en-US.msi
+[2026-07-02 00:31:40,966] - [hmi.flash_tool_app] - [INFO] -   Destination: root@192.168.1.50:/tmp/bb-imager-gui_1.0.12_x64_en-US.msi
+[2026-07-02 00:31:40,966] - [hmi.flash_tool_app] - [INFO] -   File size: 11.80 MB
+[2026-07-02 00:31:45,995] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:45,995] - [hmi.flash_tool_app] - [INFO] - DD 3 - STEP 3.4
+[2026-07-02 00:31:45,995] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:46,011] - [hmi.flash_tool_app] - [INFO] - Board IP: 192.168.1.50
+[2026-07-02 00:31:46,011] - [hmi.flash_tool_app] - [INFO] - Selecting image file for DD 3 operation...
+[2026-07-02 00:31:51,308] - [hmi.flash_tool_app] - [INFO] - Selected image file: C:/Users/ma65vr/Downloads/bb-imager-gui_1.0.12_x64_en-US.msi
+[2026-07-02 00:31:51,308] - [hmi.flash_tool_app] - [INFO] - File size: 11.80 MB
+[2026-07-02 00:31:52,261] - [hmi.flash_tool_app] - [INFO] - Command: dd if=/tmp/bb-imager-gui_1.0.12_x64_en-US.msi of=/dev/emmc3 bs=1M status=progress
+[2026-07-02 00:31:52,261] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:52,261] - [hmi.flash_tool_app] - [INFO] - DD 3 - STEP 3.4
+[2026-07-02 00:31:52,261] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:52,261] - [hmi.flash_tool_app] - [INFO] - File: bb-imager-gui_1.0.12_x64_en-US.msi
+[2026-07-02 00:31:52,277] - [hmi.flash_tool_app] - [INFO] - Destination: /dev/emmc3
+[2026-07-02 00:31:52,277] - [hmi.flash_tool_app] - [INFO] - Simulating DD 3 on Windows
+[2026-07-02 00:31:52,383] - [hmi.flash_tool_app] - [INFO] -   Progress: 0%
+[2026-07-02 00:31:52,484] - [hmi.flash_tool_app] - [INFO] -   Progress: 10%
+[2026-07-02 00:31:52,589] - [hmi.flash_tool_app] - [INFO] -   Progress: 20%
+[2026-07-02 00:31:52,693] - [hmi.flash_tool_app] - [INFO] -   Progress: 30%
+[2026-07-02 00:31:52,797] - [hmi.flash_tool_app] - [INFO] -   Progress: 40%
+[2026-07-02 00:31:52,900] - [hmi.flash_tool_app] - [INFO] -   Progress: 50%
+[2026-07-02 00:31:53,003] - [hmi.flash_tool_app] - [INFO] -   Progress: 60%
+[2026-07-02 00:31:53,108] - [hmi.flash_tool_app] - [INFO] -   Progress: 70%
+[2026-07-02 00:31:53,216] - [hmi.flash_tool_app] - [INFO] -   Progress: 80%
+[2026-07-02 00:31:53,318] - [hmi.flash_tool_app] - [INFO] -   Progress: 90%
+[2026-07-02 00:31:53,426] - [hmi.flash_tool_app] - [INFO] -   Progress: 100%
+[2026-07-02 00:31:53,432] - [hmi.flash_tool_app] - [INFO] - ✓ DD 3 completed (simulated)
+[2026-07-02 00:31:53,432] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:53,432] - [hmi.flash_tool_app] - [INFO] - DD 3 OPERATION COMPLETE
+[2026-07-02 00:31:53,432] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:31:53,432] - [hmi.flash_tool_app] - [INFO] - ✓ DD 3 operation completed successfully!
+[2026-07-02 00:31:53,432] - [hmi.flash_tool_app] - [INFO] -   Input file: /tmp/bb-imager-gui_1.0.12_x64_en-US.msi
+[2026-07-02 00:31:53,432] - [hmi.flash_tool_app] - [INFO] -   Output device: /dev/emmc3
+[2026-07-02 00:31:53,432] - [hmi.flash_tool_app] - [INFO] -   File size: 11.80 MB
+[2026-07-02 00:31:53,432] - [hmi.flash_tool_app] - [INFO] -   Block size: 1M
+[2026-07-02 00:31:56,519] - [hmi.flash_tool_app] - [INFO] - Navigated to step_4
+[2026-07-02 00:32:00,301] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:00,301] - [hmi.flash_tool_app] - [INFO] - STEP 4: FLASH TO /dev/emmc0
+[2026-07-02 00:32:00,317] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:00,317] - [hmi.flash_tool_app] - [INFO] - Board IP: 192.168.1.50
+[2026-07-02 00:32:00,317] - [hmi.flash_tool_app] - [INFO] - Selecting compressed image file for flashing...
+[2026-07-02 00:32:05,246] - [hmi.flash_tool_app] - [INFO] - Selected file: C:/Users/ma65vr/Downloads/flashing_tool2.zip
+[2026-07-02 00:32:05,246] - [hmi.flash_tool_app] - [INFO] - Compressed file size: 274.87 MB (0.27 GB)
+[2026-07-02 00:32:05,246] - [hmi.flash_tool_app] - [INFO] - Extracted size will be approximately 29 GB
+[2026-07-02 00:32:06,531] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:06,531] - [hmi.flash_tool_app] - [INFO] - STEP 4: COMPLETE FLASH OPERATION
+[2026-07-02 00:32:06,531] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:06,531] - [hmi.flash_tool_app] - [INFO] - File: flashing_tool2.zip
+[2026-07-02 00:32:06,531] - [hmi.flash_tool_app] - [INFO] - Board IP: {board_ip}
+[2026-07-02 00:32:06,531] - [hmi.flash_tool_app] - [INFO] - This will: Transfer → Extract → Flash
+[2026-07-02 00:32:06,531] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:06,531] - [hmi.flash_tool_app] - [INFO] - FILE TRANSFER VIA SCP
+[2026-07-02 00:32:06,531] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:06,531] - [hmi.flash_tool_app] - [INFO] - File: flashing_tool2.zip (274.87 MB)
+[2026-07-02 00:32:06,546] - [hmi.flash_tool_app] - [INFO] - Destination: root@192.168.1.50:/tmp/
+[2026-07-02 00:32:06,546] - [hmi.flash_tool_app] - [INFO] - Simulating file transfer on Windows
+[2026-07-02 00:32:06,650] - [hmi.flash_tool_app] - [INFO] -   Progress: 0%
+[2026-07-02 00:32:06,755] - [hmi.flash_tool_app] - [INFO] -   Progress: 5%
+[2026-07-02 00:32:06,862] - [hmi.flash_tool_app] - [INFO] -   Progress: 10%
+[2026-07-02 00:32:06,970] - [hmi.flash_tool_app] - [INFO] -   Progress: 15%
+[2026-07-02 00:32:07,072] - [hmi.flash_tool_app] - [INFO] -   Progress: 20%
+[2026-07-02 00:32:07,177] - [hmi.flash_tool_app] - [INFO] -   Progress: 25%
+[2026-07-02 00:32:07,281] - [hmi.flash_tool_app] - [INFO] -   Progress: 30%
+[2026-07-02 00:32:07,388] - [hmi.flash_tool_app] - [INFO] -   Progress: 35%
+[2026-07-02 00:32:07,490] - [hmi.flash_tool_app] - [INFO] -   Progress: 40%
+[2026-07-02 00:32:07,595] - [hmi.flash_tool_app] - [INFO] -   Progress: 45%
+[2026-07-02 00:32:07,698] - [hmi.flash_tool_app] - [INFO] -   Progress: 50%
+[2026-07-02 00:32:07,803] - [hmi.flash_tool_app] - [INFO] -   Progress: 55%
+[2026-07-02 00:32:07,906] - [hmi.flash_tool_app] - [INFO] -   Progress: 60%
+[2026-07-02 00:32:08,013] - [hmi.flash_tool_app] - [INFO] -   Progress: 65%
+[2026-07-02 00:32:08,120] - [hmi.flash_tool_app] - [INFO] -   Progress: 70%
+[2026-07-02 00:32:08,222] - [hmi.flash_tool_app] - [INFO] -   Progress: 75%
+[2026-07-02 00:32:08,328] - [hmi.flash_tool_app] - [INFO] -   Progress: 80%
+[2026-07-02 00:32:08,438] - [hmi.flash_tool_app] - [INFO] -   Progress: 85%
+[2026-07-02 00:32:08,539] - [hmi.flash_tool_app] - [INFO] -   Progress: 90%
+[2026-07-02 00:32:08,644] - [hmi.flash_tool_app] - [INFO] -   Progress: 95%
+[2026-07-02 00:32:08,749] - [hmi.flash_tool_app] - [INFO] -   Progress: 100%
+[2026-07-02 00:32:08,754] - [hmi.flash_tool_app] - [INFO] - ✓ File 'flashing_tool2.zip' transferred successfully (simulated)!
+[2026-07-02 00:32:08,754] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:08,754] - [hmi.flash_tool_app] - [INFO] - UNZIP/EXTRACT FILE - STEP 4
+[2026-07-02 00:32:08,754] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:08,754] - [hmi.flash_tool_app] - [INFO] - File: /tmp/flashing_tool2.zip
+[2026-07-02 00:32:08,754] - [hmi.flash_tool_app] - [INFO] - File type: ZIP compressed
+[2026-07-02 00:32:08,754] - [hmi.flash_tool_app] - [INFO] - Extract command: unzip -o /tmp/flashing_tool2.zip -d /tmp/
+[2026-07-02 00:32:08,754] - [hmi.flash_tool_app] - [INFO] - Simulating extraction on Windows
+[2026-07-02 00:32:08,971] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 0%
+[2026-07-02 00:32:09,173] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 5%
+[2026-07-02 00:32:09,378] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 10%
+[2026-07-02 00:32:09,584] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 15%
+[2026-07-02 00:32:09,789] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 20%
+[2026-07-02 00:32:09,996] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 25%
+[2026-07-02 00:32:10,202] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 30%
+[2026-07-02 00:32:10,408] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 35%
+[2026-07-02 00:32:10,614] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 40%
+[2026-07-02 00:32:10,819] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 45%
+[2026-07-02 00:32:11,025] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 50%
+[2026-07-02 00:32:11,231] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 55%
+[2026-07-02 00:32:11,436] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 60%
+[2026-07-02 00:32:11,643] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 65%
+[2026-07-02 00:32:11,848] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 70%
+[2026-07-02 00:32:12,053] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 75%
+[2026-07-02 00:32:12,259] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 80%
+[2026-07-02 00:32:12,464] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 85%
+[2026-07-02 00:32:12,671] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 90%
+[2026-07-02 00:32:12,875] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 95%
+[2026-07-02 00:32:13,083] - [hmi.flash_tool_app] - [INFO] -   Extract progress: 100%
+[2026-07-02 00:32:13,083] - [hmi.flash_tool_app] - [INFO] - ✓ File extracted successfully (simulated)!
+[2026-07-02 00:32:13,083] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:13,083] - [hmi.flash_tool_app] - [INFO] - FLASH TO /dev/emmc0 - STEP 4
+[2026-07-02 00:32:13,083] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:13,083] - [hmi.flash_tool_app] - [INFO] - Input: /tmp/flashing_tool2
+[2026-07-02 00:32:13,083] - [hmi.flash_tool_app] - [INFO] - Output: /dev/emmc0
+[2026-07-02 00:32:13,095] - [hmi.flash_tool_app] - [INFO] - Command: dd if=/tmp/flashing_tool2 of=/dev/emmc0 bs=1M status=progress
+[2026-07-02 00:32:13,095] - [hmi.flash_tool_app] - [INFO] - Simulating flash on Windows
+[2026-07-02 00:32:13,201] - [hmi.flash_tool_app] - [INFO] -   Flash progress: 0%
+[2026-07-02 00:32:13,707] - [hmi.flash_tool_app] - [INFO] -   Flash progress: 10%
+[2026-07-02 00:32:14,214] - [hmi.flash_tool_app] - [INFO] -   Flash progress: 20%
+[2026-07-02 00:32:14,721] - [hmi.flash_tool_app] - [INFO] -   Flash progress: 30%
+[2026-07-02 00:32:15,228] - [hmi.flash_tool_app] - [INFO] -   Flash progress: 40%
+[2026-07-02 00:32:15,736] - [hmi.flash_tool_app] - [INFO] -   Flash progress: 50%
+[2026-07-02 00:32:16,242] - [hmi.flash_tool_app] - [INFO] -   Flash progress: 60%
+[2026-07-02 00:32:16,751] - [hmi.flash_tool_app] - [INFO] -   Flash progress: 70%
+[2026-07-02 00:32:17,263] - [hmi.flash_tool_app] - [INFO] -   Flash progress: 80%
+[2026-07-02 00:32:17,767] - [hmi.flash_tool_app] - [INFO] -   Flash progress: 90%
+[2026-07-02 00:32:18,277] - [hmi.flash_tool_app] - [INFO] -   Flash progress: 100%
+[2026-07-02 00:32:18,277] - [hmi.flash_tool_app] - [INFO] - ✓ Flash to /dev/emmc0 completed (simulated)!
+[2026-07-02 00:32:18,277] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:18,277] - [hmi.flash_tool_app] - [INFO] - STEP 4 COMPLETE!
+[2026-07-02 00:32:18,296] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:18,299] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:18,299] - [hmi.flash_tool_app] - [INFO] - STEP 4 COMPLETE: FLASH OPERATION SUCCESSFUL!
+[2026-07-02 00:32:18,299] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:26,331] - [hmi.flash_tool_app] - [INFO] - Navigated to step_5
+[2026-07-02 00:32:29,693] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:29,693] - [hmi.flash_tool_app] - [INFO] - STEP 5: CUSTOMER RELEASE TDA4 NOR
+[2026-07-02 00:32:29,693] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:29,709] - [hmi.flash_tool_app] - [INFO] - Board IP: 192.168.1.50
+[2026-07-02 00:32:29,709] - [hmi.flash_tool_app] - [INFO] - Selecting image file for Customer Release TDA4 NOR...
+[2026-07-02 00:32:34,013] - [hmi.flash_tool_app] - [INFO] - Selected image file: C:/Users/ma65vr/Downloads/flashing_tool2.zip
+[2026-07-02 00:32:34,013] - [hmi.flash_tool_app] - [INFO] - File size: 274.87 MB (0.27 GB)
+[2026-07-02 00:32:35,171] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:35,171] - [hmi.flash_tool_app] - [INFO] - STEP 5: CUSTOMER RELEASE TDA4 NOR
+[2026-07-02 00:32:35,171] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:35,171] - [hmi.flash_tool_app] - [INFO] - File: flashing_tool2.zip (0.27 GB)
+[2026-07-02 00:32:35,171] - [hmi.flash_tool_app] - [INFO] - Board IP: 192.168.1.50
+[2026-07-02 00:32:35,171] - [hmi.flash_tool_app] - [INFO] - Steps: Transfer → Wait 2min → Erase → Flash
+[2026-07-02 00:32:35,171] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:35,180] - [hmi.flash_tool_app] - [INFO] - Step 5.1: Transferring file...
+[2026-07-02 00:32:35,180] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:35,180] - [hmi.flash_tool_app] - [INFO] - FILE TRANSFER VIA SCP
+[2026-07-02 00:32:35,180] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:32:35,180] - [hmi.flash_tool_app] - [INFO] - File: flashing_tool2.zip (274.87 MB)
+[2026-07-02 00:32:35,180] - [hmi.flash_tool_app] - [INFO] - Destination: root@192.168.1.50:/tmp/
+[2026-07-02 00:32:35,180] - [hmi.flash_tool_app] - [INFO] - Simulating file transfer on Windows
+[2026-07-02 00:32:35,289] - [hmi.flash_tool_app] - [INFO] -   Progress: 0%
+[2026-07-02 00:32:35,392] - [hmi.flash_tool_app] - [INFO] -   Progress: 5%
+[2026-07-02 00:32:35,495] - [hmi.flash_tool_app] - [INFO] -   Progress: 10%
+[2026-07-02 00:32:35,604] - [hmi.flash_tool_app] - [INFO] -   Progress: 15%
+[2026-07-02 00:32:35,706] - [hmi.flash_tool_app] - [INFO] -   Progress: 20%
+[2026-07-02 00:32:35,811] - [hmi.flash_tool_app] - [INFO] -   Progress: 25%
+[2026-07-02 00:32:35,915] - [hmi.flash_tool_app] - [INFO] -   Progress: 30%
+[2026-07-02 00:32:36,021] - [hmi.flash_tool_app] - [INFO] -   Progress: 35%
+[2026-07-02 00:32:36,124] - [hmi.flash_tool_app] - [INFO] -   Progress: 40%
+[2026-07-02 00:32:36,230] - [hmi.flash_tool_app] - [INFO] -   Progress: 45%
+[2026-07-02 00:32:36,338] - [hmi.flash_tool_app] - [INFO] -   Progress: 50%
+[2026-07-02 00:32:36,443] - [hmi.flash_tool_app] - [INFO] -   Progress: 55%
+[2026-07-02 00:32:36,553] - [hmi.flash_tool_app] - [INFO] -   Progress: 60%
+[2026-07-02 00:32:36,654] - [hmi.flash_tool_app] - [INFO] -   Progress: 65%
+[2026-07-02 00:32:36,759] - [hmi.flash_tool_app] - [INFO] -   Progress: 70%
+[2026-07-02 00:32:36,863] - [hmi.flash_tool_app] - [INFO] -   Progress: 75%
+[2026-07-02 00:32:36,973] - [hmi.flash_tool_app] - [INFO] -   Progress: 80%
+[2026-07-02 00:32:37,074] - [hmi.flash_tool_app] - [INFO] -   Progress: 85%
+[2026-07-02 00:32:37,179] - [hmi.flash_tool_app] - [INFO] -   Progress: 90%
+[2026-07-02 00:32:37,287] - [hmi.flash_tool_app] - [INFO] -   Progress: 95%
+[2026-07-02 00:32:37,389] - [hmi.flash_tool_app] - [INFO] -   Progress: 100%
+[2026-07-02 00:32:37,389] - [hmi.flash_tool_app] - [INFO] - ✓ File 'flashing_tool2.zip' transferred successfully (simulated)!
+[2026-07-02 00:32:37,389] - [hmi.flash_tool_app] - [INFO] - Step 5.2: Waiting 2 minutes...
+[2026-07-02 00:32:47,398] - [hmi.flash_tool_app] - [INFO] -   Wait progress: 8% (10s / 120s)
+[2026-07-02 00:32:57,400] - [hmi.flash_tool_app] - [INFO] -   Wait progress: 16% (20s / 120s)
+[2026-07-02 00:33:07,402] - [hmi.flash_tool_app] - [INFO] -   Wait progress: 25% (30s / 120s)
+[2026-07-02 00:33:17,408] - [hmi.flash_tool_app] - [INFO] -   Wait progress: 33% (40s / 120s)
+[2026-07-02 00:33:27,416] - [hmi.flash_tool_app] - [INFO] -   Wait progress: 41% (50s / 120s)
+[2026-07-02 00:33:37,422] - [hmi.flash_tool_app] - [INFO] -   Wait progress: 50% (60s / 120s)
+[2026-07-02 00:33:47,429] - [hmi.flash_tool_app] - [INFO] -   Wait progress: 58% (70s / 120s)
+[2026-07-02 00:33:57,436] - [hmi.flash_tool_app] - [INFO] -   Wait progress: 66% (80s / 120s)
+[2026-07-02 00:34:07,439] - [hmi.flash_tool_app] - [INFO] -   Wait progress: 75% (90s / 120s)
+[2026-07-02 00:34:17,440] - [hmi.flash_tool_app] - [INFO] -   Wait progress: 83% (100s / 120s)
+[2026-07-02 00:34:27,449] - [hmi.flash_tool_app] - [INFO] -   Wait progress: 91% (110s / 120s)
+[2026-07-02 00:34:37,452] - [hmi.flash_tool_app] - [INFO] -   Wait progress: 100% (120s / 120s)
+[2026-07-02 00:34:37,458] - [hmi.flash_tool_app] - [INFO] - ✓ Wait completed!
+[2026-07-02 00:34:37,458] - [hmi.flash_tool_app] - [INFO] - Step 5.3: Flashing to /dev/fs1...
+[2026-07-02 00:34:37,466] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:34:37,466] - [hmi.flash_tool_app] - [INFO] - FLASH TO /dev/fs1 - STEP 5
+[2026-07-02 00:34:37,474] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:34:37,474] - [hmi.flash_tool_app] - [INFO] - Input: /tmp/flashing_tool2.zip
+[2026-07-02 00:34:37,474] - [hmi.flash_tool_app] - [INFO] - Output: /dev/fs1
+[2026-07-02 00:34:37,474] - [hmi.flash_tool_app] - [INFO] - Block size: 64k
+[2026-07-02 00:34:37,474] - [hmi.flash_tool_app] - [INFO] - Command: flashctl -p /dev/fs1 -e && dd if=/tmp/flashing_tool2.zip of=/dev/fs1 bs=64k
+[2026-07-02 00:34:37,474] - [hmi.flash_tool_app] - [INFO] - Simulating flash on Windows
+[2026-07-02 00:34:37,474] - [hmi.flash_tool_app] - [INFO] -   Erasing /dev/fs1...
+[2026-07-02 00:34:37,685] - [hmi.flash_tool_app] - [INFO] -   Erase: 0%
+[2026-07-02 00:34:37,890] - [hmi.flash_tool_app] - [INFO] -   Erase: 10%
+[2026-07-02 00:34:38,095] - [hmi.flash_tool_app] - [INFO] -   Erase: 20%
+[2026-07-02 00:34:38,299] - [hmi.flash_tool_app] - [INFO] -   Erase: 30%
+[2026-07-02 00:34:38,506] - [hmi.flash_tool_app] - [INFO] -   Erase: 40%
+[2026-07-02 00:34:38,708] - [hmi.flash_tool_app] - [INFO] -   Erase: 50%
+[2026-07-02 00:34:38,715] - [hmi.flash_tool_app] - [INFO] -   ✓ Erase complete!
+[2026-07-02 00:34:38,715] - [hmi.flash_tool_app] - [INFO] -   Flashing image...
+[2026-07-02 00:34:38,920] - [hmi.flash_tool_app] - [INFO] -   Flash: 51%
+[2026-07-02 00:34:39,129] - [hmi.flash_tool_app] - [INFO] -   Flash: 61%
+[2026-07-02 00:34:39,330] - [hmi.flash_tool_app] - [INFO] -   Flash: 71%
+[2026-07-02 00:34:39,539] - [hmi.flash_tool_app] - [INFO] -   Flash: 81%
+[2026-07-02 00:34:39,741] - [hmi.flash_tool_app] - [INFO] -   Flash: 91%
+[2026-07-02 00:34:39,741] - [hmi.flash_tool_app] - [INFO] - ✓ Flash to /dev/fs1 completed (simulated)!
+[2026-07-02 00:34:39,741] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:34:39,751] - [hmi.flash_tool_app] - [INFO] - STEP 5 COMPLETE!
+[2026-07-02 00:34:39,751] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:34:39,751] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:34:39,751] - [hmi.flash_tool_app] - [INFO] - STEP 5 COMPLETE: CUSTOMER RELEASE TDA4 NOR SUCCESSFUL!
+[2026-07-02 00:34:39,751] - [hmi.flash_tool_app] - [INFO] - ============================================================
+[2026-07-02 00:35:11,969] - [db.db_handler] - [DEBUG] - Database connection closed successfully.
+[2026-07-02 00:35:11,969] - [hmi.flash_tool_app] - [DEBUG] - Executing final destroy...
+[2026-07-02 00:35:11,969] - [core.flashing_engine] - [DEBUG] - [CLEANING UP delink=True]
+[2026-07-02 00:35:11,969] - [hal.vector_vflash] - [DEBUG] - Shutting down...
+[2026-07-02 00:35:11,969] - [hal.vector_vflash] - [DEBUG] - System shutdown complete

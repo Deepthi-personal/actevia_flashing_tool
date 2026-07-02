@@ -1,0 +1,19 @@
+[2026-07-01 15:17:46,632] - [__main__] - [INFO] - Flash Tool Application starting | Session ID: 8e9e12a0-ded1-434d-8f75-60c90c642e48
+[2026-07-01 15:17:46,638] - [__main__] - [DEBUG] - Defaulting to GUI...
+[2026-07-01 15:17:47,031] - [db.db_handler] - [DEBUG] - Table FlashHistory created successfully.
+[2026-07-01 15:17:47,181] - [hmi.flash_tool_app] - [DEBUG] - Default vFlash paths loaded from config_path.json
+[2026-07-01 15:17:47,194] - [hmi.flash_tool_app] - [INFO] - Application launched
+[2026-07-01 15:17:50,667] - [hmi.flash_tool_app] - [INFO] - Navigated to project_selection
+[2026-07-01 15:17:54,370] - [hmi.flash_tool_app] - [INFO] - Navigated to step_1
+[2026-07-01 15:17:59,212] - [hmi.flash_tool_app] - [INFO] - Navigated to step_2
+[2026-07-01 15:18:01,798] - [hmi.flash_tool_app] - [INFO] - Navigated to step_3
+[2026-07-01 15:18:07,990] - [hmi.flash_tool_app] - [INFO] - Navigated to step_4
+[2026-07-01 15:18:11,395] - [hmi.flash_tool_app] - [INFO] - Navigated to step_5
+[2026-07-01 15:18:20,326] - [hmi.flash_tool_app] - [INFO] - Navigated to step_5
+[2026-07-01 15:18:22,421] - [hmi.flash_tool_app] - [INFO] - Navigated to step_6
+[2026-07-01 15:18:28,729] - [hmi.flash_tool_app] - [INFO] - Navigated to step_1
+[2026-07-01 15:27:59,219] - [db.db_handler] - [DEBUG] - Database connection closed successfully.
+[2026-07-01 15:27:59,219] - [hmi.flash_tool_app] - [DEBUG] - Executing final destroy...
+[2026-07-01 15:27:59,219] - [core.flashing_engine] - [DEBUG] - [CLEANING UP delink=True]
+[2026-07-01 15:27:59,219] - [hal.vector_vflash] - [DEBUG] - Shutting down...
+[2026-07-01 15:27:59,219] - [hal.vector_vflash] - [DEBUG] - System shutdown complete

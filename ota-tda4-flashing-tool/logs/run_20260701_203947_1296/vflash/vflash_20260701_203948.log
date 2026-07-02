@@ -1,0 +1,94 @@
+2026-07-01 20:39:48,191 - hmi.flash_tool_app - DEBUG - Default vFlash paths loaded from config_path.json
+2026-07-01 20:39:48,194 - hmi.flash_tool_app - INFO - Application launched
+2026-07-01 20:39:51,629 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 20:39:54,381 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 20:39:58,582 - hmi.flash_tool_app - INFO - Navigated to step_2
+2026-07-01 20:40:00,319 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 20:40:05,226 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 20:40:48,281 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 22:31:34,709 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 22:31:34,709 - hmi.flash_tool_app - INFO - DELETE COMPLETE EMMC OPERATION
+2026-07-01 22:31:34,709 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 22:31:34,709 - hmi.flash_tool_app - INFO - Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+2026-07-01 22:31:34,709 - hmi.flash_tool_app - WARNING - This will erase all data on the EMMC device
+2026-07-01 22:31:37,066 - hmi.flash_tool_app - INFO - Starting Delete Complete EMMC...
+2026-07-01 22:31:37,066 - hmi.flash_tool_app - DEBUG - Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+2026-07-01 22:31:37,066 - hmi.flash_tool_app - WARNING - Running in simulation mode on Windows
+2026-07-01 22:31:37,066 - hmi.flash_tool_app - INFO - Simulating Delete Complete EMMC...
+2026-07-01 22:31:37,374 - hmi.flash_tool_app - INFO -   Initializing... (25%)
+2026-07-01 22:31:37,677 - hmi.flash_tool_app - INFO -   Processing... (50%)
+2026-07-01 22:31:37,980 - hmi.flash_tool_app - INFO -   Validating... (75%)
+2026-07-01 22:31:38,282 - hmi.flash_tool_app - INFO -   Finalizing... (100%)
+2026-07-01 22:31:38,282 - hmi.flash_tool_app - INFO -   Writing zeros to EMMC...
+2026-07-01 22:31:38,788 - hmi.flash_tool_app - INFO -   EMMC erase complete
+2026-07-01 22:31:38,788 - hmi.flash_tool_app - INFO - Delete Complete EMMC completed successfully (simulated)
+2026-07-01 22:31:38,820 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 22:31:38,820 - hmi.flash_tool_app - INFO - SET UNLOCK BOOT0 & BOOT1 OPERATION
+2026-07-01 22:31:38,820 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 22:31:38,820 - hmi.flash_tool_app - INFO - Command: ./qnx_emmc_ext_csd_aptiv -w 179 0x49
+2026-07-01 22:31:38,820 - hmi.flash_tool_app - INFO - Writing to EMMC EXT CSD register 179 with value 0x49
+2026-07-01 22:31:38,820 - hmi.flash_tool_app - INFO - This will unlock Boot0 and Boot1 partitions
+2026-07-01 22:31:40,530 - hmi.flash_tool_app - INFO - Preparing to unlock Boot0 and Boot1 partitions
+2026-07-01 22:31:40,530 - hmi.flash_tool_app - INFO - Command: ./qnx_emmc_ext_csd_aptiv -w 179 0x49
+2026-07-01 22:31:40,530 - hmi.flash_tool_app - INFO - Starting Set Unlock Boot0 and Boot1...
+2026-07-01 22:31:40,530 - hmi.flash_tool_app - DEBUG - Command: ./qnx_emmc_ext_csd_aptiv -w 179 0x49 (simulated)
+2026-07-01 22:31:40,530 - hmi.flash_tool_app - WARNING - Running in simulation mode on Windows
+2026-07-01 22:31:40,530 - hmi.flash_tool_app - INFO - Simulating Set Unlock Boot0 and Boot1...
+2026-07-01 22:31:40,846 - hmi.flash_tool_app - INFO -   Initializing... (25%)
+2026-07-01 22:31:41,149 - hmi.flash_tool_app - INFO -   Processing... (50%)
+2026-07-01 22:31:41,453 - hmi.flash_tool_app - INFO -   Validating... (75%)
+2026-07-01 22:31:41,756 - hmi.flash_tool_app - INFO -   Finalizing... (100%)
+2026-07-01 22:31:41,760 - hmi.flash_tool_app - INFO -   Writing to EMMC EXT CSD register 179...
+2026-07-01 22:31:42,264 - hmi.flash_tool_app - INFO -   Value 0x49 written successfully
+2026-07-01 22:31:42,264 - hmi.flash_tool_app - INFO -   Boot0 and Boot1 unlocked
+2026-07-01 22:31:42,264 - hmi.flash_tool_app - INFO - Set Unlock Boot0 and Boot1 completed successfully (simulated)
+2026-07-01 22:31:42,272 - hmi.flash_tool_app - INFO - Boot0 and Boot1 unlocked successfully
+2026-07-01 22:31:48,384 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 22:31:48,384 - hmi.flash_tool_app - INFO - SET BOOT CONDITIONS OPERATION
+2026-07-01 22:31:48,384 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 22:31:48,384 - hmi.flash_tool_app - INFO - Command: ./qnx_emmc_ext_csd_aptiv -w 177 0x55
+2026-07-01 22:31:48,393 - hmi.flash_tool_app - INFO - Writing to EMMC EXT CSD register 177 with value 0x55
+2026-07-01 22:31:48,396 - hmi.flash_tool_app - INFO - This configures boot conditions for the device
+2026-07-01 22:31:48,399 - hmi.flash_tool_app - INFO - Boot conditions include:
+2026-07-01 22:31:48,399 - hmi.flash_tool_app - INFO -   - Boot mode configuration
+2026-07-01 22:31:48,406 - hmi.flash_tool_app - INFO -   - Boot partition selection
+2026-07-01 22:31:48,407 - hmi.flash_tool_app - INFO -   - Boot bus conditions
+2026-07-01 22:31:51,459 - hmi.flash_tool_app - INFO - Preparing to set boot conditions
+2026-07-01 22:31:51,459 - hmi.flash_tool_app - INFO - Command: ./qnx_emmc_ext_csd_aptiv -w 177 0x55
+2026-07-01 22:31:51,459 - hmi.flash_tool_app - INFO - Starting Set Boot Conditions...
+2026-07-01 22:31:51,459 - hmi.flash_tool_app - DEBUG - Command: ./qnx_emmc_ext_csd_aptiv -w 177 0x55 (simulated)
+2026-07-01 22:31:51,459 - hmi.flash_tool_app - WARNING - Running in simulation mode on Windows
+2026-07-01 22:31:51,468 - hmi.flash_tool_app - INFO - Simulating Set Boot Conditions...
+2026-07-01 22:31:51,770 - hmi.flash_tool_app - INFO -   Initializing... (25%)
+2026-07-01 22:31:52,075 - hmi.flash_tool_app - INFO -   Processing... (50%)
+2026-07-01 22:31:52,379 - hmi.flash_tool_app - INFO -   Validating... (75%)
+2026-07-01 22:31:52,684 - hmi.flash_tool_app - INFO -   Finalizing... (100%)
+2026-07-01 22:31:52,684 - hmi.flash_tool_app - INFO -   Writing to EMMC EXT CSD register 177...
+2026-07-01 22:31:53,196 - hmi.flash_tool_app - INFO -   Value 0x55 written successfully
+2026-07-01 22:31:53,196 - hmi.flash_tool_app - INFO -   Boot conditions configured
+2026-07-01 22:31:53,196 - hmi.flash_tool_app - INFO - Set Boot Conditions completed successfully (simulated)
+2026-07-01 22:31:53,196 - hmi.flash_tool_app - INFO - Boot conditions configured successfully
+2026-07-01 22:31:53,206 - hmi.flash_tool_app - INFO - Register 177 written with value 0x55
+2026-07-01 22:31:56,445 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 22:31:56,445 - hmi.flash_tool_app - INFO - FILE TRANSFER OPERATION
+2026-07-01 22:31:56,445 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 22:31:56,459 - hmi.flash_tool_app - INFO - Step 1: Checking board connection...
+2026-07-01 22:31:56,477 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 22:31:56,477 - hmi.flash_tool_app - INFO - CHECKING BOARD CONNECTION
+2026-07-01 22:31:56,477 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 22:31:56,477 - hmi.flash_tool_app - INFO - Checking known board IPs: 192.168.1.50, 192.168.1.100
+2026-07-01 22:31:56,483 - hmi.flash_tool_app - INFO - Checking IP: 192.168.1.50
+2026-07-01 22:31:56,485 - hmi.flash_tool_app - INFO - Pinging 192.168.1.50...
+2026-07-01 22:31:58,491 - hmi.flash_tool_app - WARNING - ✗ 192.168.1.50 is not reachable
+2026-07-01 22:31:58,491 - hmi.flash_tool_app - INFO - Checking IP: 192.168.1.100
+2026-07-01 22:31:58,491 - hmi.flash_tool_app - INFO - Pinging 192.168.1.100...
+2026-07-01 22:32:00,459 - hmi.flash_tool_app - WARNING - ✗ 192.168.1.100 is not reachable
+2026-07-01 22:32:00,459 - hmi.flash_tool_app - ERROR - ✗ No board found at known IP addresses
+2026-07-01 22:32:00,459 - hmi.flash_tool_app - ERROR - No board found at known IP addresses (192.168.1.50, 192.168.1.100)
+2026-07-01 22:32:36,758 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 22:32:40,491 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 22:32:43,981 - hmi.flash_tool_app - INFO - Navigated to step_2
+2026-07-01 22:32:46,619 - hmi.flash_tool_app - DEBUG - Executing final destroy...
+2026-07-01 22:32:46,621 - core.flashing_engine - DEBUG - [CLEANING UP delink=True]
+2026-07-01 22:32:46,622 - hal.vector_vflash - DEBUG - Shutting down...
+2026-07-01 22:32:46,623 - hal.vector_vflash - DEBUG - System shutdown complete

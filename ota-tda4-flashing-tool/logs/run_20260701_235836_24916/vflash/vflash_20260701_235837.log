@@ -1,0 +1,255 @@
+2026-07-01 23:58:37,334 - hmi.flash_tool_app - DEBUG - Default vFlash paths loaded from config_path.json
+2026-07-01 23:58:37,334 - hmi.flash_tool_app - INFO - Application launched
+2026-07-01 23:58:40,673 - hmi.flash_tool_app - INFO - Navigated to project_selection
+2026-07-01 23:58:43,370 - hmi.flash_tool_app - INFO - Navigated to connect_board
+2026-07-01 23:58:44,798 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:58:44,811 - hmi.flash_tool_app - INFO - CONNECTING TO BOARD (SIMULATED)
+2026-07-01 23:58:44,814 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:58:44,814 - hmi.flash_tool_app - INFO - Connecting to board at IP: 192.168.1.50 (SIMULATED)
+2026-07-01 23:58:45,342 - hmi.flash_tool_app - INFO - ✓ Ping to board successful (SIMULATED)
+2026-07-01 23:58:45,342 - hmi.flash_tool_app - INFO - ✓ SSH connection established (SIMULATED)
+2026-07-01 23:58:45,342 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:58:45,342 - hmi.flash_tool_app - INFO - ✓ SUCCESSFULLY CONNECTED TO BOARD AT 192.168.1.50 (SIMULATED)
+2026-07-01 23:58:45,342 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:58:46,636 - hmi.flash_tool_app - INFO - Auto-navigating to Step 1...
+2026-07-01 23:58:46,736 - hmi.flash_tool_app - INFO - Navigated to step_1
+2026-07-01 23:58:47,246 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:58:47,246 - hmi.flash_tool_app - INFO - AUTO-EXECUTING STEP 1 OPERATIONS
+2026-07-01 23:58:47,246 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:58:47,256 - hmi.flash_tool_app - INFO - ▶ Executing: Delete Complete EMMC
+2026-07-01 23:58:47,256 - hmi.flash_tool_app - INFO -    Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+2026-07-01 23:58:47,256 - hmi.flash_tool_app - INFO - Erasing all data on the EMMC device...
+2026-07-01 23:58:47,262 - hmi.flash_tool_app - INFO - Starting Delete Complete EMMC...
+2026-07-01 23:58:47,262 - hmi.flash_tool_app - DEBUG - Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+2026-07-01 23:58:47,262 - hmi.flash_tool_app - WARNING - Running in simulation mode on Windows
+2026-07-01 23:58:47,262 - hmi.flash_tool_app - INFO - Simulating Delete Complete EMMC...
+2026-07-01 23:58:47,567 - hmi.flash_tool_app - INFO -   Initializing... (25%)
+2026-07-01 23:58:47,869 - hmi.flash_tool_app - INFO -   Processing... (50%)
+2026-07-01 23:58:48,173 - hmi.flash_tool_app - INFO -   Validating... (75%)
+2026-07-01 23:58:48,478 - hmi.flash_tool_app - INFO -   Finalizing... (100%)
+2026-07-01 23:58:48,481 - hmi.flash_tool_app - INFO -   Writing zeros to EMMC...
+2026-07-01 23:58:48,984 - hmi.flash_tool_app - INFO -   EMMC erase complete
+2026-07-01 23:58:48,984 - hmi.flash_tool_app - INFO - Delete Complete EMMC completed successfully (simulated)
+2026-07-01 23:58:48,984 - hmi.flash_tool_app - INFO - ✓ Delete Complete EMMC operation completed successfully
+2026-07-01 23:58:48,993 - hmi.flash_tool_app - INFO - ✓ Delete Complete EMMC completed successfully
+2026-07-01 23:58:49,504 - hmi.flash_tool_app - INFO - ▶ Executing: Set Unlock Boot0 & Boot1
+2026-07-01 23:58:49,504 - hmi.flash_tool_app - INFO -    Command: ./qnx_emmc_ext_csd_aptiv -w 179 0x49
+2026-07-01 23:58:49,504 - hmi.flash_tool_app - INFO - Writing to EMMC EXT CSD register 179 with value 0x49
+2026-07-01 23:58:49,504 - hmi.flash_tool_app - INFO - Unlocking Boot0 and Boot1 partitions...
+2026-07-01 23:58:49,520 - hmi.flash_tool_app - INFO - Preparing to unlock Boot0 and Boot1 partitions
+2026-07-01 23:58:49,524 - hmi.flash_tool_app - INFO - Command: ./qnx_emmc_ext_csd_aptiv -w 179 0x49
+2026-07-01 23:58:49,525 - hmi.flash_tool_app - INFO - Starting Set Unlock Boot0 and Boot1...
+2026-07-01 23:58:49,525 - hmi.flash_tool_app - DEBUG - Command: ./qnx_emmc_ext_csd_aptiv -w 179 0x49 (simulated)
+2026-07-01 23:58:49,525 - hmi.flash_tool_app - WARNING - Running in simulation mode on Windows
+2026-07-01 23:58:49,525 - hmi.flash_tool_app - INFO - Simulating Set Unlock Boot0 and Boot1...
+2026-07-01 23:58:49,832 - hmi.flash_tool_app - INFO -   Initializing... (25%)
+2026-07-01 23:58:50,135 - hmi.flash_tool_app - INFO -   Processing... (50%)
+2026-07-01 23:58:50,439 - hmi.flash_tool_app - INFO -   Validating... (75%)
+2026-07-01 23:58:50,744 - hmi.flash_tool_app - INFO -   Finalizing... (100%)
+2026-07-01 23:58:50,744 - hmi.flash_tool_app - INFO -   Writing to EMMC EXT CSD register 179...
+2026-07-01 23:58:51,251 - hmi.flash_tool_app - INFO -   Value 0x49 written successfully
+2026-07-01 23:58:51,251 - hmi.flash_tool_app - INFO -   Boot0 and Boot1 unlocked
+2026-07-01 23:58:51,251 - hmi.flash_tool_app - INFO - Set Unlock Boot0 and Boot1 completed successfully (simulated)
+2026-07-01 23:58:51,251 - hmi.flash_tool_app - INFO - ✓ Boot0 and Boot1 unlocked successfully
+2026-07-01 23:58:51,251 - hmi.flash_tool_app - INFO - ✓ Set Unlock Boot0 & Boot1 completed successfully
+2026-07-01 23:58:51,772 - hmi.flash_tool_app - INFO - ▶ Executing: Set Boot Conditions
+2026-07-01 23:58:51,772 - hmi.flash_tool_app - INFO -    Command: ./qnx_emmc_ext_csd_aptiv -w 177 0x55
+2026-07-01 23:58:51,772 - hmi.flash_tool_app - INFO - Writing to EMMC EXT CSD register 177 with value 0x55
+2026-07-01 23:58:51,772 - hmi.flash_tool_app - INFO - Configuring boot conditions...
+2026-07-01 23:58:51,772 - hmi.flash_tool_app - INFO -   - Boot mode configuration
+2026-07-01 23:58:51,772 - hmi.flash_tool_app - INFO -   - Boot partition selection
+2026-07-01 23:58:51,772 - hmi.flash_tool_app - INFO -   - Boot bus conditions
+2026-07-01 23:58:51,772 - hmi.flash_tool_app - INFO - Preparing to set boot conditions
+2026-07-01 23:58:51,772 - hmi.flash_tool_app - INFO - Command: ./qnx_emmc_ext_csd_aptiv -w 177 0x55
+2026-07-01 23:58:51,787 - hmi.flash_tool_app - INFO - Starting Set Boot Conditions...
+2026-07-01 23:58:51,787 - hmi.flash_tool_app - DEBUG - Command: ./qnx_emmc_ext_csd_aptiv -w 177 0x55 (simulated)
+2026-07-01 23:58:51,787 - hmi.flash_tool_app - WARNING - Running in simulation mode on Windows
+2026-07-01 23:58:51,787 - hmi.flash_tool_app - INFO - Simulating Set Boot Conditions...
+2026-07-01 23:58:52,092 - hmi.flash_tool_app - INFO -   Initializing... (25%)
+2026-07-01 23:58:52,396 - hmi.flash_tool_app - INFO -   Processing... (50%)
+2026-07-01 23:58:52,698 - hmi.flash_tool_app - INFO -   Validating... (75%)
+2026-07-01 23:58:53,002 - hmi.flash_tool_app - INFO -   Finalizing... (100%)
+2026-07-01 23:58:53,002 - hmi.flash_tool_app - INFO -   Writing to EMMC EXT CSD register 177...
+2026-07-01 23:58:53,512 - hmi.flash_tool_app - INFO -   Value 0x55 written successfully
+2026-07-01 23:58:53,512 - hmi.flash_tool_app - INFO -   Boot conditions configured
+2026-07-01 23:58:53,512 - hmi.flash_tool_app - INFO - Set Boot Conditions completed successfully (simulated)
+2026-07-01 23:58:53,521 - hmi.flash_tool_app - INFO - ✓ Boot conditions configured successfully
+2026-07-01 23:58:53,521 - hmi.flash_tool_app - INFO - Register 177 written with value 0x55
+2026-07-01 23:58:53,521 - hmi.flash_tool_app - INFO - ✓ Set Boot Conditions completed successfully
+2026-07-01 23:58:54,033 - hmi.flash_tool_app - INFO - ▶ Executing: File Transfer
+2026-07-01 23:58:54,033 - hmi.flash_tool_app - INFO -    Command: scp -o StrictHostKeyChecking=no file root@board:/tmp/
+2026-07-01 23:58:54,033 - hmi.flash_tool_app - INFO - Board IP: 192.168.1.50
+2026-07-01 23:58:54,033 - hmi.flash_tool_app - INFO - Selecting file to transfer...
+2026-07-01 23:58:56,535 - hmi.flash_tool_app - INFO - Selected file: C:/Users/ma65vr/Desktop/aptiv_flashing_tool-main/core/mock_vflash_engine.py
+2026-07-01 23:58:56,535 - hmi.flash_tool_app - INFO - File size: 0.00 MB
+2026-07-01 23:58:56,535 - hmi.flash_tool_app - INFO - Transferring mock_vflash_engine.py to root@192.168.1.50:/tmp/...
+2026-07-01 23:58:56,535 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:58:56,535 - hmi.flash_tool_app - INFO - FILE TRANSFER VIA SCP
+2026-07-01 23:58:56,535 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:58:56,541 - hmi.flash_tool_app - INFO - Source: C:/Users/ma65vr/Desktop/aptiv_flashing_tool-main/core/mock_vflash_engine.py
+2026-07-01 23:58:56,541 - hmi.flash_tool_app - INFO - File: mock_vflash_engine.py
+2026-07-01 23:58:56,541 - hmi.flash_tool_app - INFO - File Size: 0.00 MB
+2026-07-01 23:58:56,541 - hmi.flash_tool_app - INFO - Destination: root@192.168.1.50:/tmp/
+2026-07-01 23:58:56,541 - hmi.flash_tool_app - INFO - Command: scp mock_vflash_engine.py root@192.168.1.50:/tmp/
+2026-07-01 23:58:56,541 - hmi.flash_tool_app - INFO - Starting file transfer...
+2026-07-01 23:58:56,541 - hmi.flash_tool_app - INFO - Simulating file transfer on Windows
+2026-07-01 23:58:56,541 - hmi.flash_tool_app - INFO - File: mock_vflash_engine.py
+2026-07-01 23:58:56,541 - hmi.flash_tool_app - INFO - Destination: root@192.168.1.50:/tmp/
+2026-07-01 23:58:56,649 - hmi.flash_tool_app - INFO -   Progress: 0%
+2026-07-01 23:58:56,754 - hmi.flash_tool_app - INFO -   Progress: 5%
+2026-07-01 23:58:56,857 - hmi.flash_tool_app - INFO -   Progress: 10%
+2026-07-01 23:58:56,959 - hmi.flash_tool_app - INFO -   Progress: 15%
+2026-07-01 23:58:57,063 - hmi.flash_tool_app - INFO -   Progress: 20%
+2026-07-01 23:58:57,167 - hmi.flash_tool_app - INFO -   Progress: 25%
+2026-07-01 23:58:57,270 - hmi.flash_tool_app - INFO -   Progress: 30%
+2026-07-01 23:58:57,374 - hmi.flash_tool_app - INFO -   Progress: 35%
+2026-07-01 23:58:57,478 - hmi.flash_tool_app - INFO -   Progress: 40%
+2026-07-01 23:58:57,582 - hmi.flash_tool_app - INFO -   Progress: 45%
+2026-07-01 23:58:57,686 - hmi.flash_tool_app - INFO -   Progress: 50%
+2026-07-01 23:58:57,791 - hmi.flash_tool_app - INFO -   Progress: 55%
+2026-07-01 23:58:57,895 - hmi.flash_tool_app - INFO -   Progress: 60%
+2026-07-01 23:58:58,000 - hmi.flash_tool_app - INFO -   Progress: 65%
+2026-07-01 23:58:58,104 - hmi.flash_tool_app - INFO -   Progress: 70%
+2026-07-01 23:58:58,210 - hmi.flash_tool_app - INFO -   Progress: 75%
+2026-07-01 23:58:58,314 - hmi.flash_tool_app - INFO -   Progress: 80%
+2026-07-01 23:58:58,419 - hmi.flash_tool_app - INFO -   Progress: 85%
+2026-07-01 23:58:58,524 - hmi.flash_tool_app - INFO -   Progress: 90%
+2026-07-01 23:58:58,628 - hmi.flash_tool_app - INFO -   Progress: 95%
+2026-07-01 23:58:58,732 - hmi.flash_tool_app - INFO -   Progress: 100%
+2026-07-01 23:58:58,732 - hmi.flash_tool_app - INFO - ✓ File 'mock_vflash_engine.py' transferred successfully (simulated)!
+2026-07-01 23:58:58,732 - hmi.flash_tool_app - INFO -   Destination: root@192.168.1.50:/tmp/
+2026-07-01 23:58:58,740 - hmi.flash_tool_app - INFO - ✓ File 'mock_vflash_engine.py' transferred successfully!
+2026-07-01 23:58:58,740 - hmi.flash_tool_app - INFO -   Destination: root@192.168.1.50:/tmp/mock_vflash_engine.py
+2026-07-01 23:58:58,740 - hmi.flash_tool_app - INFO -   File size: 0.00 MB
+2026-07-01 23:58:58,740 - hmi.flash_tool_app - INFO - ✓ File Transfer completed successfully
+2026-07-01 23:58:59,248 - hmi.flash_tool_app - INFO - ▶ Executing: DD Operation
+2026-07-01 23:58:59,248 - hmi.flash_tool_app - INFO -    Command: dd if=/dev/zero of=/dev/emmc bs=1M status=progress
+2026-07-01 23:58:59,248 - hmi.flash_tool_app - INFO - Performing DD operation...
+2026-07-01 23:58:59,248 - hmi.flash_tool_app - INFO - DD Command: dd if=/dev/zero of=/dev/emmc bs=1M status=progress
+2026-07-01 23:58:59,248 - hmi.flash_tool_app - INFO - Starting DD Operation...
+2026-07-01 23:58:59,264 - hmi.flash_tool_app - DEBUG - Command: dd if=/dev/zero of=/dev/emmc bs=1M status=progress
+2026-07-01 23:58:59,264 - hmi.flash_tool_app - WARNING - Running in simulation mode on Windows
+2026-07-01 23:58:59,264 - hmi.flash_tool_app - INFO - Simulating DD Operation...
+2026-07-01 23:58:59,570 - hmi.flash_tool_app - INFO -   Initializing... (25%)
+2026-07-01 23:58:59,874 - hmi.flash_tool_app - INFO -   Processing... (50%)
+2026-07-01 23:59:00,177 - hmi.flash_tool_app - INFO -   Validating... (75%)
+2026-07-01 23:59:00,481 - hmi.flash_tool_app - INFO -   Finalizing... (100%)
+2026-07-01 23:59:00,481 - hmi.flash_tool_app - INFO -   Performing DD operation...
+2026-07-01 23:59:00,987 - hmi.flash_tool_app - INFO -   DD operation complete
+2026-07-01 23:59:00,992 - hmi.flash_tool_app - INFO - DD Operation completed successfully (simulated)
+2026-07-01 23:59:00,992 - hmi.flash_tool_app - INFO - ✓ DD operation completed successfully
+2026-07-01 23:59:00,992 - hmi.flash_tool_app - INFO - ✓ DD Operation completed successfully
+2026-07-01 23:59:01,508 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:59:01,508 - hmi.flash_tool_app - INFO - ALL STEP 1 OPERATIONS COMPLETED!
+2026-07-01 23:59:01,508 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:59:02,569 - hmi.flash_tool_app - INFO - Navigated to step_2
+2026-07-01 23:59:24,870 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:59:24,870 - hmi.flash_tool_app - INFO - FILE TRANSFER2 OPERATION
+2026-07-01 23:59:24,870 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:59:24,870 - hmi.flash_tool_app - INFO - Board IP: 192.168.1.50
+2026-07-01 23:59:24,870 - hmi.flash_tool_app - INFO - Selecting file to transfer...
+2026-07-01 23:59:28,473 - hmi.flash_tool_app - INFO - Selected file: C:/Users/ma65vr/Desktop/aptiv_flashing_tool-main/core/mock_vflash_engine.py
+2026-07-01 23:59:28,473 - hmi.flash_tool_app - INFO - File size: 0.00 MB
+2026-07-01 23:59:28,473 - hmi.flash_tool_app - INFO - Transferring mock_vflash_engine.py to root@192.168.1.50:/tmp/...
+2026-07-01 23:59:28,473 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:59:28,473 - hmi.flash_tool_app - INFO - FILE TRANSFER VIA SCP
+2026-07-01 23:59:28,473 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:59:28,473 - hmi.flash_tool_app - INFO - Source: C:/Users/ma65vr/Desktop/aptiv_flashing_tool-main/core/mock_vflash_engine.py
+2026-07-01 23:59:28,473 - hmi.flash_tool_app - INFO - File: mock_vflash_engine.py
+2026-07-01 23:59:28,473 - hmi.flash_tool_app - INFO - File Size: 0.00 MB
+2026-07-01 23:59:28,473 - hmi.flash_tool_app - INFO - Destination: root@192.168.1.50:/tmp/
+2026-07-01 23:59:28,473 - hmi.flash_tool_app - INFO - Command: scp mock_vflash_engine.py root@192.168.1.50:/tmp/
+2026-07-01 23:59:28,483 - hmi.flash_tool_app - INFO - Starting file transfer...
+2026-07-01 23:59:28,484 - hmi.flash_tool_app - INFO - Simulating file transfer on Windows
+2026-07-01 23:59:28,485 - hmi.flash_tool_app - INFO - File: mock_vflash_engine.py
+2026-07-01 23:59:28,486 - hmi.flash_tool_app - INFO - Destination: root@192.168.1.50:/tmp/
+2026-07-01 23:59:28,587 - hmi.flash_tool_app - INFO -   Progress: 0%
+2026-07-01 23:59:28,692 - hmi.flash_tool_app - INFO -   Progress: 5%
+2026-07-01 23:59:28,796 - hmi.flash_tool_app - INFO -   Progress: 10%
+2026-07-01 23:59:28,900 - hmi.flash_tool_app - INFO -   Progress: 15%
+2026-07-01 23:59:29,005 - hmi.flash_tool_app - INFO -   Progress: 20%
+2026-07-01 23:59:29,110 - hmi.flash_tool_app - INFO -   Progress: 25%
+2026-07-01 23:59:29,216 - hmi.flash_tool_app - INFO -   Progress: 30%
+2026-07-01 23:59:29,321 - hmi.flash_tool_app - INFO -   Progress: 35%
+2026-07-01 23:59:29,427 - hmi.flash_tool_app - INFO -   Progress: 40%
+2026-07-01 23:59:29,533 - hmi.flash_tool_app - INFO -   Progress: 45%
+2026-07-01 23:59:29,636 - hmi.flash_tool_app - INFO -   Progress: 50%
+2026-07-01 23:59:29,741 - hmi.flash_tool_app - INFO -   Progress: 55%
+2026-07-01 23:59:29,845 - hmi.flash_tool_app - INFO -   Progress: 60%
+2026-07-01 23:59:29,949 - hmi.flash_tool_app - INFO -   Progress: 65%
+2026-07-01 23:59:30,053 - hmi.flash_tool_app - INFO -   Progress: 70%
+2026-07-01 23:59:30,158 - hmi.flash_tool_app - INFO -   Progress: 75%
+2026-07-01 23:59:30,263 - hmi.flash_tool_app - INFO -   Progress: 80%
+2026-07-01 23:59:30,367 - hmi.flash_tool_app - INFO -   Progress: 85%
+2026-07-01 23:59:30,472 - hmi.flash_tool_app - INFO -   Progress: 90%
+2026-07-01 23:59:30,576 - hmi.flash_tool_app - INFO -   Progress: 95%
+2026-07-01 23:59:30,683 - hmi.flash_tool_app - INFO -   Progress: 100%
+2026-07-01 23:59:30,683 - hmi.flash_tool_app - INFO - ✓ File 'mock_vflash_engine.py' transferred successfully (simulated)!
+2026-07-01 23:59:30,683 - hmi.flash_tool_app - INFO -   Destination: root@192.168.1.50:/tmp/
+2026-07-01 23:59:30,683 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:59:30,683 - hmi.flash_tool_app - INFO - FILE TRANSFER2 COMPLETE
+2026-07-01 23:59:30,683 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:59:30,683 - hmi.flash_tool_app - INFO - ✓ File 'mock_vflash_engine.py' transferred successfully!
+2026-07-01 23:59:30,683 - hmi.flash_tool_app - INFO -   Source: C:/Users/ma65vr/Desktop/aptiv_flashing_tool-main/core/mock_vflash_engine.py
+2026-07-01 23:59:30,683 - hmi.flash_tool_app - INFO -   Destination: root@192.168.1.50:/tmp/mock_vflash_engine.py
+2026-07-01 23:59:30,683 - hmi.flash_tool_app - INFO -   File size: 0.00 MB
+2026-07-01 23:59:32,338 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:59:32,338 - hmi.flash_tool_app - INFO - DD EMMC0 OPERATION
+2026-07-01 23:59:32,338 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:59:32,338 - hmi.flash_tool_app - INFO - Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+2026-07-01 23:59:32,338 - hmi.flash_tool_app - WARNING - This will erase all data on /dev/emmc0 device
+2026-07-01 23:59:32,354 - hmi.flash_tool_app - INFO - Performing DD operation on /dev/emmc0...
+2026-07-01 23:59:32,354 - hmi.flash_tool_app - INFO - DD Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+2026-07-01 23:59:32,354 - hmi.flash_tool_app - INFO - Starting DD Operation...
+2026-07-01 23:59:32,354 - hmi.flash_tool_app - DEBUG - Command: dd if=/dev/zero of=/dev/emmc0 bs=1M status=progress
+2026-07-01 23:59:32,354 - hmi.flash_tool_app - WARNING - Running in simulation mode on Windows
+2026-07-01 23:59:32,354 - hmi.flash_tool_app - INFO - Simulating DD Operation...
+2026-07-01 23:59:32,663 - hmi.flash_tool_app - INFO -   Initializing... (25%)
+2026-07-01 23:59:32,968 - hmi.flash_tool_app - INFO -   Processing... (50%)
+2026-07-01 23:59:33,271 - hmi.flash_tool_app - INFO -   Validating... (75%)
+2026-07-01 23:59:33,576 - hmi.flash_tool_app - INFO -   Finalizing... (100%)
+2026-07-01 23:59:33,576 - hmi.flash_tool_app - INFO -   Performing DD operation...
+2026-07-01 23:59:34,081 - hmi.flash_tool_app - INFO -   DD operation complete
+2026-07-01 23:59:34,081 - hmi.flash_tool_app - INFO - DD Operation completed successfully (simulated)
+2026-07-01 23:59:34,090 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:59:34,090 - hmi.flash_tool_app - INFO - DD EMMC0 OPERATION COMPLETE
+2026-07-01 23:59:34,090 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:59:34,090 - hmi.flash_tool_app - INFO - ✓ DD operation on /dev/emmc0 completed successfully
+2026-07-01 23:59:34,090 - hmi.flash_tool_app - INFO -   Input: /dev/zero
+2026-07-01 23:59:34,105 - hmi.flash_tool_app - INFO -   Output: /dev/emmc0
+2026-07-01 23:59:34,105 - hmi.flash_tool_app - INFO -   Block size: 1M
+2026-07-01 23:59:36,506 - hmi.flash_tool_app - INFO - Navigated to step_3
+2026-07-01 23:59:51,058 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:59:51,068 - hmi.flash_tool_app - INFO - QNX READ IN TDA4 - STEP 3.1
+2026-07-01 23:59:51,068 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-01 23:59:51,068 - hmi.flash_tool_app - INFO - Board IP: 192.168.1.50
+2026-07-01 23:59:51,068 - hmi.flash_tool_app - INFO - Command: ./qnx_emmc_ext_csd_aptiv -r 179
+2026-07-01 23:59:51,068 - hmi.flash_tool_app - INFO - Reading EMMC EXT CSD register 179...
+2026-07-02 00:00:26,057 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-02 00:00:26,057 - hmi.flash_tool_app - INFO - SET UNLOCK BOOT0 & BOOT1 - STEP 3.2
+2026-07-02 00:00:26,057 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-02 00:00:26,057 - hmi.flash_tool_app - INFO - Board IP: 192.168.1.50
+2026-07-02 00:00:26,057 - hmi.flash_tool_app - INFO - Command: ./qnx_emmc_ext_csd_aptiv -w 179 0x49
+2026-07-02 00:00:26,057 - hmi.flash_tool_app - INFO - Writing to EMMC EXT CSD register 179 with value 0x49
+2026-07-02 00:00:26,073 - hmi.flash_tool_app - INFO - Unlocking Boot0 and Boot1 partitions...
+2026-07-02 00:00:43,036 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-02 00:00:43,036 - hmi.flash_tool_app - INFO - FILE TRANSFER3 - STEP 3.3
+2026-07-02 00:00:43,036 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-02 00:00:43,051 - hmi.flash_tool_app - INFO - Board IP: 192.168.1.50
+2026-07-02 00:00:43,057 - hmi.flash_tool_app - INFO - Selecting file to transfer (File Transfer3)...
+2026-07-02 00:00:45,563 - hmi.flash_tool_app - INFO - Selected file: C:/Users/ma65vr/Desktop/aptiv_flashing_tool-main/core/mock_vflash_engine.py
+2026-07-02 00:00:45,563 - hmi.flash_tool_app - INFO - File size: 0.00 MB
+2026-07-02 00:00:45,563 - hmi.flash_tool_app - INFO - Command: scp mock_vflash_engine.py root@192.168.1.50:/tmp/
+2026-07-02 00:00:52,080 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-02 00:00:52,080 - hmi.flash_tool_app - INFO - DD 3 - STEP 3.4
+2026-07-02 00:00:52,086 - hmi.flash_tool_app - INFO - ============================================================
+2026-07-02 00:00:52,086 - hmi.flash_tool_app - INFO - Board IP: 192.168.1.50
+2026-07-02 00:00:52,086 - hmi.flash_tool_app - INFO - Selecting image file for DD 3 operation...
+2026-07-02 00:01:01,461 - hmi.flash_tool_app - INFO - Selected image file: C:/Users/ma65vr/Desktop/aptiv_flashing_tool-main/core/__pycache__/mock_vflash_engine.cpython-311.pyc
+2026-07-02 00:01:01,461 - hmi.flash_tool_app - INFO - File size: 0.00 MB
+2026-07-02 00:01:03,022 - hmi.flash_tool_app - INFO - Command: dd if=/tmp/mock_vflash_engine.cpython-311.pyc of=/dev/emmc3 bs=1M status=progress
+2026-07-02 00:01:48,477 - hmi.flash_tool_app - INFO - Navigated to step_2
+2026-07-02 00:07:32,695 - hmi.flash_tool_app - DEBUG - Executing final destroy...
+2026-07-02 00:07:32,695 - core.flashing_engine - DEBUG - [CLEANING UP delink=True]
+2026-07-02 00:07:32,695 - hal.vector_vflash - DEBUG - Shutting down...
+2026-07-02 00:07:32,695 - hal.vector_vflash - DEBUG - System shutdown complete
